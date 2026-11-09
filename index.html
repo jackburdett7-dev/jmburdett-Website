@@ -20,10 +20,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="scrollcraft.css">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="v2.css">
 <script>document.documentElement.classList.add('js');</script>
-<noscript><style>[data-sc-in],[data-sc-stagger]>*{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,207 +50,311 @@
 </script>
 </head>
 <body>
-
-<div class="field-wrap" aria-hidden="true"><canvas id="field"></canvas><div class="field-fallback"></div></div>
-<div class="sc-grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" id="bar">
   <div class="bar__inner">
     <a class="brand" href="#top" aria-label="JMBurdett Systems, back to top">JMBURDETT<span class="brand__sys">Systems</span></a>
+    <nav class="bar__nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a class="desk" href="#how">How it works</a>
+      <a class="desk" href="#about">About</a>
+      <a class="desk" href="#faq">Questions</a>
+    </nav>
     <a class="btn btn--sm" href="https://cal.com/jackburdett/introcall" target="_blank" rel="noopener">Book a call</a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <!-- 1 · The promise, with the work beside it (20 Oct). 15 Oct: websites only. -->
-  <section id="hero" class="hero">
-
-      <div class="hero-copy">
-        <p class="byline"><img src="assets/jack.jpg" width="40" height="40" alt="">Jack Burdett · Surrey · I build every site myself</p>
-        <h1 class="hero-title">Your website,<br><span class="accent">done for you.</span></h1>
-        <p class="hero-sub">I design, build and look after websites for clubs, trades and small local firms. You see it working before it goes live, and I handle the changes after.</p>
-        <p class="hero-cta">
-          <a class="btn" href="https://cal.com/jackburdett/introcall" target="_blank" rel="noopener">Book a call</a>
-          <a class="textlink" href="#work">See my work</a>
-        </p>
-        <p class="hero-clients">Live sites for <a href="https://guildfordbaseball.uk/" target="_blank" rel="noopener">Guildford Baseball &amp; Softball Club</a> and <a href="https://horseridingguildford.co.uk/" target="_blank" rel="noopener">Littlefield Manor Riding School</a>.</p>
-      </div>
-
-      <!-- 20 Oct: the work itself beside the promise, three live sites in browser
-           frames plus one client's words. Plays in once on load, then stays still.
-           27 Oct: Littlefield in front so Linda's quote sits on her own site. -->
-      <div class="hero-work">
-        <div class="hw-stack">
-        <a class="la shot hw hw--back" href="https://alexandermlucas.com/" target="_blank" rel="noopener" aria-label="Visit alexandermlucas.com">
-          <span class="la__head"><span class="shot__dots" aria-hidden="true"></span><span class="la__name">alexandermlucas.com</span></span>
-          <img src="assets/work-alexander.jpg" width="1440" height="900" alt="The Alexander M. Lucas homepage" decoding="async">
-        </a>
-        <a class="la shot hw hw--mid" href="https://guildfordbaseball.uk/" target="_blank" rel="noopener" aria-label="Visit guildfordbaseball.uk">
-          <span class="la__head"><span class="shot__dots" aria-hidden="true"></span><span class="la__name">guildfordbaseball.uk</span></span>
-          <img src="assets/work-gbsc.jpg" width="1440" height="900" alt="The Guildford Baseball &amp; Softball Club homepage" decoding="async">
-        </a>
-        <a class="la shot hw hw--front" href="https://horseridingguildford.co.uk/" target="_blank" rel="noopener" aria-label="Visit horseridingguildford.co.uk">
-          <span class="la__head"><span class="shot__dots" aria-hidden="true"></span><span class="la__name">horseridingguildford.co.uk</span><span class="la__tag">Live</span></span>
-          <img src="assets/work-littlefield.jpg" width="1440" height="900" alt="The Littlefield Manor Riding School homepage" fetchpriority="high" decoding="async">
-        </a>
-        </div>
-        <figure class="hw-quote">
-          <blockquote><p>&ldquo;I can update my prices and make changes myself, and they go live straight away.&rdquo;</p></blockquote>
-          <figcaption><strong>Linda</strong>, Littlefield Manor Riding School</figcaption>
-        </figure>
-      </div>
-
-  </section>
-
-  <!-- 2 · SUBSTANCE (15 Oct): real sites, each beside a screenshot of the
-       live page. Every other band tinted, as the old how-it-works was. -->
-  <section class="sc-section how work" id="work">
-    <div class="sc-wrap">
-      <div class="how__head" data-sc-in data-sc-stagger="70">
-        <p class="eyebrow">Recent work</p>
-        <h2 class="h2">Sites I've built, live today.</h2>
-      </div>
-
-      <div class="how__row">
-        <div class="how__copy" data-sc-in>
-          <span class="how__num" aria-hidden="true">01</span>
-          <h3>Guildford Baseball &amp; Softball Club</h3>
-          <p>A full rebuild of the club's website, with every fact checked against the club. The committee posts news, photos and course sign-ups themselves.</p>
-          <ul class="ticks"><li>Every page rebuilt, on the club's own domain</li><li>News, photo albums and sign-ups added by the club</li><li>Changes and upkeep handled by me</li></ul>
-          <figure class="wq">
-            <blockquote><p>&ldquo;We can now take course sign-ups online, and update the site and add photos ourselves without needing to ask.&rdquo;</p></blockquote>
-            <figcaption><strong>Michael</strong>, General Manager, Guildford Baseball &amp; Softball Club</figcaption>
-          </figure>
-        </div>
-        <a class="la shot" href="https://guildfordbaseball.uk/" target="_blank" rel="noopener" aria-label="Visit guildfordbaseball.uk">
-          <span class="la__head"><span class="shot__dots" aria-hidden="true"></span><span class="la__name">guildfordbaseball.uk</span><span class="la__tag">Live</span></span>
-          <img src="assets/work-gbsc.jpg" width="1440" height="900" alt="The Guildford Baseball &amp; Softball Club homepage" loading="lazy" decoding="async">
-        </a>
-      </div>
-
-      <div class="how__row how__row--flip">
-        <div class="how__copy" data-sc-in>
-          <span class="how__num" aria-hidden="true">02</span>
-          <h3>Littlefield Manor Riding School</h3>
-          <p>A new website for a small riding school near Guildford, moved over from its old web host. Prices and photos are updated by the school, the same day.</p>
-          <ul class="ticks"><li>A new site, with lessons, parties and prices</li><li>Moved across from the previous host</li><li>Prices and gallery updated by the school itself</li></ul>
-          <figure class="wq">
-            <blockquote><p>&ldquo;I can update my prices and make changes myself, and they go live straight away&hellip; I would definitely recommend Jack to anyone looking for a new website.&rdquo;</p></blockquote>
-            <figcaption><strong>Linda</strong>, Littlefield Manor Riding School</figcaption>
-          </figure>
-        </div>
-        <a class="la shot" href="https://horseridingguildford.co.uk/" target="_blank" rel="noopener" aria-label="Visit horseridingguildford.co.uk">
-          <span class="la__head"><span class="shot__dots" aria-hidden="true"></span><span class="la__name">horseridingguildford.co.uk</span><span class="la__tag">Live</span></span>
-          <img src="assets/work-littlefield.jpg" width="1440" height="900" alt="The Littlefield Manor Riding School homepage" loading="lazy" decoding="async">
-        </a>
-      </div>
-
-      <div class="how__row">
-        <div class="how__copy" data-sc-in>
-          <span class="how__num" aria-hidden="true">03</span>
-          <h3>Mollys' Mops</h3>
-          <p>A new website for a one-to-one dog groomer in St Mary Bourne, near Andover. Her prices, her photos and her own words, with booking requests sent straight to her WhatsApp.</p>
-          <ul class="ticks"><li>A new site, on her own domain</li><li>Grooming prices by dog size</li><li>Booking requests straight to WhatsApp</li></ul>
-          <figure class="wq">
-            <blockquote><p>&ldquo;I cannot thank Jack enough for the gorgeous website. So very approachable, professional and quick.&rdquo;</p></blockquote>
-            <figcaption><strong>Lorena</strong>, Mollys' Mops</figcaption>
-          </figure>
-        </div>
-        <a class="la shot" href="https://mollysmops.co.uk/" target="_blank" rel="noopener" aria-label="Visit mollysmops.co.uk">
-          <span class="la__head"><span class="shot__dots" aria-hidden="true"></span><span class="la__name">mollysmops.co.uk</span><span class="la__tag">Live</span></span>
-          <img src="assets/work-mollys.jpg" width="1440" height="900" alt="The Mollys' Mops homepage" loading="lazy" decoding="async">
-        </a>
-      </div>
-
-      <div class="how__row how__row--flip">
-        <div class="how__copy" data-sc-in>
-          <span class="how__num" aria-hidden="true">04</span>
-          <h3>Alexander M. Lucas</h3>
-          <p>A portfolio site for a friend's photography and film work. The work fills the screen and the words stay out of its way.</p>
-          <ul class="ticks"><li>Full-screen film on the home page</li><li>Built around the work, not a template</li></ul>
-        </div>
-        <a class="la shot" href="https://alexandermlucas.com/" target="_blank" rel="noopener" aria-label="Visit alexandermlucas.com">
-          <span class="la__head"><span class="shot__dots" aria-hidden="true"></span><span class="la__name">alexandermlucas.com</span><span class="la__tag">Live</span></span>
-          <img src="assets/work-alexander.jpg" width="1440" height="900" alt="The Alexander M. Lucas homepage" loading="lazy" decoding="async">
-        </a>
-      </div>
-
+  <!-- 1 · HERO (9 Nov, Jack picked "one giant screen"): the promise, then one
+       big screen that rises in, settles flat, and plays the four sites once. -->
+  <section class="hero" id="top">
+    <div class="hero__copy">
+      <p class="byline"><img src="assets/jack.jpg" width="40" height="40" alt="">Jack Burdett · Surrey · I build every site myself</p>
+      <h1 class="hero__title"><span class="line"><span>Your website,</span></span> <span class="line"><span class="accent">done for you.</span></span></h1>
+      <p class="hero__sub">I design, build and look after websites for clubs, trades and small local firms. You see it working before it goes live, and I handle the changes after.</p>
+      <p class="hero__cta">
+        <a class="btn" href="https://cal.com/jackburdett/introcall" target="_blank" rel="noopener">Book a call</a>
+        <a class="btn btn--ghost" href="#work">See the work</a>
+      </p>
     </div>
-  </section>
 
-  <!-- 3 · RANGE: what he does, panning sideways as the page scrolls
-       (Jack, 22 Sep: keep the sideways scrolling). -->
-  <section class="range" id="build" data-sc-act="pan" data-sc-span="3.4">
-    <div data-sc-stage class="range__stage">
-      <div class="rail" data-sc-pan="0.04">
-        <div class="rail__lead">
-        <h2 class="h2">What I do</h2>
-        <p class="body">Three ways in. Most of the sites I build, I also look after.</p>
+    <div class="screen" data-screen>
+      <div class="screen__tilt">
+        <div class="frame frame--browser screen__browser desk-only">
+          <span class="frame__bar"><i></i><span data-url>guildfordbaseball.uk</span><span class="frame__live">Live</span></span>
+          <div class="slides">
+          <a class="slide is-on" href="#gbsc" data-k="gbsc" data-url="guildfordbaseball.uk" tabindex="-1"><img src="assets/v2/gbsc-1440.webp" srcset="assets/v2/gbsc-800.webp 800w, assets/v2/gbsc-1440.webp 1440w" sizes="(max-width: 1200px) 92vw, 1100px" width="1440" height="900" alt="The Guildford Baseball &amp; Softball Club homepage" fetchpriority="high"></a>
+          <a class="slide" href="#littlefield" data-k="littlefield" data-url="horseridingguildford.co.uk" tabindex="-1"><img src="assets/v2/littlefield-1440.webp" srcset="assets/v2/littlefield-800.webp 800w, assets/v2/littlefield-1440.webp 1440w" sizes="(max-width: 1200px) 92vw, 1100px" width="1440" height="900" alt="The Littlefield Manor Riding School homepage" loading="lazy"></a>
+          <a class="slide" href="#mollys" data-k="mollys" data-url="mollysmops.co.uk" tabindex="-1"><img src="assets/v2/mollys-1440.webp" srcset="assets/v2/mollys-800.webp 800w, assets/v2/mollys-1440.webp 1440w" sizes="(max-width: 1200px) 92vw, 1100px" width="1440" height="900" alt="The Mollys' Mops homepage" loading="lazy"></a>
+          <a class="slide" href="#alexander" data-k="alexander" data-url="alexandermlucas.com" tabindex="-1"><img src="assets/v2/alexander-1440.webp" srcset="assets/v2/alexander-800.webp 800w, assets/v2/alexander-1440.webp 1440w" sizes="(max-width: 1200px) 92vw, 1100px" width="1440" height="900" alt="The Alexander M. Lucas homepage" loading="lazy"></a>
+          </div>
         </div>
-        <article class="card">
-          <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 36 36"><rect x="4" y="6" width="28" height="22" rx="3.5"/><path d="M4 12h28"/><circle cx="8" cy="9" r=".6"/><circle cx="11" cy="9" r=".6"/><path d="M18 16.5v7m-3.5-3.5h7"/></svg></span>
-          <h3>A new website</h3>
-          <p>For a business without one, or one that has outgrown what it has. Built around how your customers find you and get in touch.</p>
-          <p class="card__foot">Scoped and priced on the first call</p>
-        </article>
-        <article class="card">
-          <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M29.5 18a11.5 11.5 0 1 1-3.4-8.1"/><path d="M26.6 4.8v5.4h-5.4"/><circle cx="18" cy="18" r="3"/></svg></span>
-          <h3>A redesign</h3>
-          <p>Your current site with a new look. Everything already on it carries across, checked and corrected on the way.</p>
-          <p class="card__foot">You see it working before it goes live</p>
-        </article>
-        <article class="card">
-          <span class="card__glyph" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M8 29V12.5L18 6l10 6.5V29z"/><path d="M14.5 29v-8h7v8"/></svg></span>
-          <h3>Looking after it</h3>
-          <p>Hosting, your domain and the changes you ask for, handled. Where it helps, you can update prices, photos and news yourself.</p>
-          <p class="card__foot">One small fee, no surprises</p>
-        </article>
-        <div class="rail__note">
-          <p>Not sure which fits? We can work it out on the first call.</p>
+        <div class="frame frame--phone screen__phone phone-only">
+          <div class="slides">
+          <a class="slide is-on" href="#gbsc" data-k="gbsc" tabindex="-1"><img src="assets/v2/gbsc-phone.webp" width="600" height="4800" alt="The Guildford Baseball &amp; Softball Club homepage, on a phone"></a>
+          <a class="slide" href="#littlefield" data-k="littlefield" tabindex="-1"><img src="assets/v2/littlefield-phone.webp" width="600" height="4800" alt="The Littlefield Manor Riding School homepage, on a phone" loading="lazy"></a>
+          <a class="slide" href="#mollys" data-k="mollys" tabindex="-1"><img src="assets/v2/mollys-phone.webp" width="600" height="4800" alt="The Mollys' Mops homepage, on a phone" loading="lazy"></a>
+          </div>
         </div>
+      </div>
+      <div class="tabs" role="group" aria-label="Show a site">
+      <button type="button" class="tab is-on" data-k="gbsc" aria-pressed="true"><span>Guildford Baseball</span><i aria-hidden="true"></i></button>
+      <button type="button" class="tab" data-k="littlefield" aria-pressed="false"><span>Littlefield Manor</span><i aria-hidden="true"></i></button>
+      <button type="button" class="tab" data-k="mollys" aria-pressed="false"><span>Mollys' Mops</span><i aria-hidden="true"></i></button>
+      <button type="button" class="tab" data-k="alexander" aria-pressed="false" data-phone-skip><span>Alexander M. Lucas</span><i aria-hidden="true"></i></button>
       </div>
     </div>
   </section>
 
-  <!-- 4 · WARMTH: who he is -->
-  <section class="sc-section about">
-    <div class="sc-wrap"><div class="about__grid">
-      <div class="about__photo">
-        <img src="assets/jack.jpg" width="400" height="400" alt="Jack Burdett">
+  <!-- 2 · THE WORK: one dark room; its light changes to each client's colour -->
+  <section class="work" id="work" aria-labelledby="work-title">
+    <div class="work__head">
+      <h2 class="work__title" id="work-title">Sites I've built, <span class="soft">live today.</span></h2>
+      <p class="work__lede">Drag across the first two to see what the client had before.</p>
+    </div>
+
+    <div class="work__grid">
+      <nav class="index" aria-label="Projects">
+        <ol>
+          <li><a href="#gbsc" data-for="gbsc">Guildford Baseball</a></li>
+          <li><a href="#littlefield" data-for="littlefield">Littlefield Manor</a></li>
+          <li><a href="#mollys" data-for="mollys">Mollys' Mops</a></li>
+          <li><a href="#alexander" data-for="alexander">Alexander M. Lucas</a></li>
+        </ol>
+      </nav>
+
+      <div class="stages">
+
+        <!-- GBSC -->
+        <article class="stage" id="gbsc" data-bg="#3A0C16" data-accent="#F2B630">
+          <header class="stage__head">
+            <p class="stage__kind">Sports club · Guildford</p>
+            <h3 class="stage__name"><span class="line"><span>Guildford Baseball</span></span><span class="line"><span>&amp; Softball Club</span></span></h3>
+            <a class="visit" href="https://guildfordbaseball.uk/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+          </header>
+
+          <div class="show">
+            <div class="frame frame--browser desk-only">
+              <span class="frame__bar"><i></i>guildfordbaseball.uk</span>
+              <div class="ba" data-ba>
+                <img class="ba__after" src="assets/v2/gbsc-1440.webp" srcset="assets/v2/gbsc-800.webp 800w, assets/v2/gbsc-1440.webp 1440w" sizes="(max-width: 1200px) 70vw, 900px" width="1440" height="900" alt="The new Guildford Baseball &amp; Softball Club homepage" loading="lazy">
+                <div class="ba__before"><img src="assets/v2/gbsc-before-1440.webp" srcset="assets/v2/gbsc-before-800.webp 800w, assets/v2/gbsc-before-1440.webp 1440w" sizes="(max-width: 1200px) 70vw, 900px" width="1440" height="900" alt="The club's old homepage" loading="lazy"></div>
+                <span class="ba__tag ba__tag--before">Before</span><span class="ba__tag ba__tag--after">After</span>
+                <span class="ba__handle" aria-hidden="true"><span></span></span>
+                <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the club's old site (left) with the new one (right)">
+              </div>
+            </div>
+            <div class="frame frame--phone phone-scroll desk-only" data-scroll>
+              <div class="phone__screen" tabindex="0" aria-label="The new site on a phone, scrollable"><img src="assets/v2/gbsc-phone.webp" width="600" height="4800" alt="The new Guildford Baseball site on a phone" loading="lazy"></div>
+            </div>
+            <div class="frame frame--phone phone-only">
+              <div class="ba ba--phone" data-ba>
+                <img class="ba__after" src="assets/v2/gbsc-phone.webp" width="600" height="4800" alt="The new Guildford Baseball site on a phone" loading="lazy">
+                <div class="ba__before"><img src="assets/v2/gbsc-before-phone.webp" width="600" height="4800" alt="The club's old site on a phone" loading="lazy"></div>
+                <span class="ba__tag ba__tag--before">Before</span><span class="ba__tag ba__tag--after">After</span>
+                <span class="ba__handle" aria-hidden="true"><span></span></span>
+                <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the club's old site (left) with the new one (right)">
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__foot">
+            <div class="stage__about">
+              <p>A full rebuild of the club's website, with every fact checked against the club. The committee posts news, photos and course sign-ups themselves.</p>
+              <ul class="facts"><li>Every page rebuilt, on the club's own domain</li><li>News, albums and sign-ups added by the club</li><li>Changes and upkeep handled by me</li></ul>
+            </div>
+            <figure class="quote">
+              <blockquote><p>We can now take course sign-ups online, and update the site and add photos ourselves without needing to ask.</p></blockquote>
+              <figcaption><strong>Michael</strong>, General Manager</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Littlefield -->
+        <article class="stage" id="littlefield" data-bg="#1F3626" data-accent="#E2B04A">
+          <header class="stage__head">
+            <p class="stage__kind">Riding school · Worplesdon</p>
+            <h3 class="stage__name"><span class="line"><span>Littlefield Manor</span></span><span class="line"><span>Riding School</span></span></h3>
+            <a class="visit" href="https://horseridingguildford.co.uk/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+          </header>
+
+          <div class="show">
+            <div class="frame frame--browser desk-only">
+              <span class="frame__bar"><i></i>horseridingguildford.co.uk</span>
+              <div class="ba" data-ba>
+                <img class="ba__after" src="assets/v2/littlefield-1440.webp" srcset="assets/v2/littlefield-800.webp 800w, assets/v2/littlefield-1440.webp 1440w" sizes="(max-width: 1200px) 70vw, 900px" width="1440" height="900" alt="The new Littlefield Manor homepage" loading="lazy">
+                <div class="ba__before"><img src="assets/v2/littlefield-before-1440.webp" srcset="assets/v2/littlefield-before-800.webp 800w, assets/v2/littlefield-before-1440.webp 1440w" sizes="(max-width: 1200px) 70vw, 900px" width="1440" height="900" alt="The school's old homepage" loading="lazy"></div>
+                <span class="ba__tag ba__tag--before">Before</span><span class="ba__tag ba__tag--after">After</span>
+                <span class="ba__handle" aria-hidden="true"><span></span></span>
+                <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the school's old site (left) with the new one (right)">
+              </div>
+            </div>
+            <div class="frame frame--phone phone-scroll desk-only" data-scroll>
+              <div class="phone__screen" tabindex="0" aria-label="The new site on a phone, scrollable"><img src="assets/v2/littlefield-phone.webp" width="600" height="4800" alt="The new Littlefield Manor site on a phone" loading="lazy"></div>
+            </div>
+            <div class="frame frame--phone phone-only">
+              <div class="ba ba--phone" data-ba>
+                <img class="ba__after" src="assets/v2/littlefield-phone.webp" width="600" height="4800" alt="The new Littlefield Manor site on a phone" loading="lazy">
+                <div class="ba__before"><img src="assets/v2/littlefield-before-phone.webp" width="600" height="4147" alt="The school's old site on a phone" loading="lazy"></div>
+                <span class="ba__tag ba__tag--before">Before</span><span class="ba__tag ba__tag--after">After</span>
+                <span class="ba__handle" aria-hidden="true"><span></span></span>
+                <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Compare the school's old site (left) with the new one (right)">
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__foot">
+            <div class="stage__about">
+              <p>A new website for a small riding school near Guildford, moved over from its old web host. Prices and photos are updated by the school, the same day.</p>
+              <ul class="facts"><li>Lessons, parties and prices in one place</li><li>Moved across from the previous host</li><li>Prices and gallery updated by the school</li></ul>
+            </div>
+            <figure class="quote">
+              <blockquote><p>I can update my prices and make changes myself, and they go live straight away&hellip; I would definitely recommend Jack to anyone looking for a new website.</p></blockquote>
+              <figcaption><strong>Linda</strong>, Littlefield Manor Riding School</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Mollys' Mops -->
+        <article class="stage" id="mollys" data-bg="#F1E9D8" data-accent="#2E5A43" data-ink="#1B3327" data-soft="rgba(27,51,39,.74)" data-light>
+          <header class="stage__head">
+            <p class="stage__kind">Dog groomer · St Mary Bourne</p>
+            <h3 class="stage__name"><span class="line"><span>Mollys' Mops</span></span></h3>
+            <a class="visit" href="https://mollysmops.co.uk/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+          </header>
+
+          <div class="show">
+            <div class="frame frame--browser desk-only">
+              <span class="frame__bar"><i></i>mollysmops.co.uk</span>
+              <img class="frame__img" src="assets/v2/mollys-1440.webp" srcset="assets/v2/mollys-800.webp 800w, assets/v2/mollys-1440.webp 1440w" sizes="(max-width: 1200px) 70vw, 900px" width="1440" height="900" alt="The Mollys' Mops homepage" loading="lazy">
+              <span class="frame__note">She had no website before this one.</span>
+            </div>
+            <div class="frame frame--phone phone-scroll" data-scroll>
+              <div class="phone__screen" tabindex="0" aria-label="The site on a phone, scrollable"><img src="assets/v2/mollys-phone.webp" width="600" height="4800" alt="The Mollys' Mops site on a phone" loading="lazy"></div>
+            </div>
+          </div>
+
+          <div class="stage__foot">
+            <div class="stage__about">
+              <p>A first website for a one-to-one dog groomer near Andover. Her prices, her photos and her own words, with booking requests sent straight to her WhatsApp.</p>
+              <ul class="facts"><li>On her own domain</li><li>Grooming prices by dog size</li><li>Booking requests straight to WhatsApp</li></ul>
+            </div>
+            <figure class="quote">
+              <blockquote><p>I cannot thank Jack enough for the gorgeous website. So very approachable, professional and quick.</p></blockquote>
+              <figcaption><strong>Lorena</strong>, Mollys' Mops</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Alexander -->
+        <article class="stage" id="alexander" data-bg="#111213" data-accent="#E7E0D2">
+          <header class="stage__head">
+            <p class="stage__kind">Photography &amp; film · a friend's portfolio</p>
+            <h3 class="stage__name"><span class="line"><span>Alexander M. Lucas</span></span></h3>
+            <a class="visit" href="https://alexandermlucas.com/" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">↗</span></a>
+          </header>
+
+          <div class="show show--solo">
+            <div class="frame frame--browser">
+              <span class="frame__bar"><i></i>alexandermlucas.com</span>
+              <img class="frame__img" src="assets/v2/alexander-1440.webp" srcset="assets/v2/alexander-800.webp 800w, assets/v2/alexander-1440.webp 1440w" sizes="(max-width: 1200px) 90vw, 1000px" width="1440" height="900" alt="The Alexander M. Lucas homepage" loading="lazy">
+            </div>
+          </div>
+
+          <div class="stage__foot">
+            <div class="stage__about">
+              <p>A portfolio for a friend's photography and film work. The work fills the screen and the words stay out of its way.</p>
+              <ul class="facts"><li>Full-screen film on the home page</li><li>Built around the work, not a template</li></ul>
+            </div>
+          </div>
+        </article>
+
       </div>
-      <div class="sc-stack" data-sc-in data-sc-stagger="70">
+    </div>
+  </section>
+
+  <!-- 3 · HOW IT WORKS: a real sequence, so the numbers carry information -->
+  <section class="how" id="how" aria-labelledby="how-title">
+    <h2 class="h2" id="how-title">How it works</h2>
+    <ol class="steps">
+      <li class="step" data-in>
+        <span class="step__n" aria-hidden="true">1</span>
+        <h3>We talk for fifteen minutes</h3>
+        <p>You tell me what you do and how customers find you now. If a new site won't help, I'll say so.</p>
+      </li>
+      <li class="step" data-in>
+        <span class="step__n" aria-hidden="true">2</span>
+        <h3>You see it working</h3>
+        <p>I build it and send you a private link. You click around it on your own phone and tell me what to change.</p>
+      </li>
+      <li class="step" data-in>
+        <span class="step__n" aria-hidden="true">3</span>
+        <h3>It goes live, and I look after it</h3>
+        <p>It goes live on your own domain. Hosting and the changes you ask for are handled, and where it helps you can update prices and photos yourself.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 4 · WHO -->
+  <section class="about" id="about">
+    <div class="about__card" data-in>
+      <img class="about__photo" src="assets/jack.jpg" width="400" height="400" alt="Jack Burdett">
+      <div>
         <h2 class="h2">Hi, I'm Jack.</h2>
         <p class="body body--ink">I'm based in Surrey and I build every site myself. Most of my clients are local: a sports club, a riding school, tradespeople. I start with how your customers find you and get in touch, and build the site around that.</p>
         <p class="body">You'll deal with me directly, start to finish. I only take a handful of clients at a time so the work stays hands-on, and when you need a change, you message me and it gets done.</p>
-        <p class="aside">You're probably thinking a new website means months of back and forth. In practice you tell me about your business, I build it, and you see it working before anything goes live.</p>
       </div>
-    </div></div>
+    </div>
   </section>
 
-  <!-- 5 · COMMITMENT -->
-  <section id="book" class="sc-section close">
-      <div class="close__grid">
-        <div class="close__copy">
-          <h2 class="close__title">Fifteen minutes with me.</h2>
-          <p class="lede">A short video call, just you and me. I'll ask what you do and how customers find you now, and you'll get an honest answer on whether I can help.</p>
-        </div>
-        <div class="la la--jack" role="group" aria-label="A message from Jack">
-          <div class="la__head">
-            <img class="la__avatar" src="assets/jack.jpg" width="28" height="28" alt="">
-            <span class="la__name">Jack Burdett</span>
-            <span class="la__tag la__tag--quiet">Replies himself</span>
-          </div>
-          <ol class="chat chat--static">
-            <li class="msg msg--us">You don't need anything worked out before we talk. If it won't work for your business, I'll tell you.</li>
-            <li class="msg msg--us">Would it be a bad idea to spend 15 minutes finding out?</li>
-          </ol>
-          <div class="close__actions">
-            <a class="btn btn--lg" href="https://cal.com/jackburdett/introcall" target="_blank" rel="noopener">Book a call</a>
-            <p class="close__alt">or email <a href="mailto:jack@jmburdett.com">jack@jmburdett.com</a></p>
-          </div>
-        </div>
+  <!-- 5 · QUESTIONS (answers match terms.html) -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <h2 class="h2" id="faq-title">Questions people ask</h2>
+    <div class="faq__list">
+      <details>
+        <summary>How much does it cost?</summary>
+        <p>It depends on what the site needs to do, so I price it on the first call and put it in writing before anything starts. There's a one-off price for the build and a small monthly fee for looking after it.</p>
+      </details>
+      <details>
+        <summary>What does the monthly fee cover?</summary>
+        <p>Hosting, keeping your domain pointed at the site, and the changes you ask for. No minimum term unless we agree one.</p>
+      </details>
+      <details>
+        <summary>Who owns the website?</summary>
+        <p>You own your domain, your content and your customers' details. Once the site is paid for, you're free to move it to another host or developer whenever you like.</p>
+      </details>
+      <details>
+        <summary>Can I change things myself?</summary>
+        <p>Where it helps, yes: prices, photos and news are the usual ones. Anything else, you message me and I do it.</p>
+      </details>
+      <details>
+        <summary>What if I want to stop?</summary>
+        <p>Give me 30 days' notice by email. If you ask, I'll send you a copy of your website files.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6 · COMMITMENT -->
+  <section id="book" class="close">
+    <div class="close__copy">
+      <h2 class="close__title">Fifteen minutes with me.</h2>
+      <p class="lede">A short video call, just you and me. I'll ask what you do and how customers find you now, and you'll get an honest answer on whether I can help.</p>
+    </div>
+    <div class="note" role="group" aria-label="A message from Jack">
+      <div class="note__head">
+        <img src="assets/jack.jpg" width="28" height="28" alt="">
+        <span class="note__name">Jack Burdett</span>
+        <span class="note__tag">Replies himself</span>
       </div>
+      <ol class="chat">
+        <li>You don't need anything worked out before we talk. If it won't work for your business, I'll tell you.</li>
+        <li>Would it be a bad idea to spend 15 minutes finding out?</li>
+      </ol>
+      <a class="btn btn--lg" href="https://cal.com/jackburdett/introcall" target="_blank" rel="noopener">Book a call</a>
+      <p class="note__alt">or email <a href="mailto:jack@jmburdett.com">jack@jmburdett.com</a></p>
+    </div>
   </section>
 
 </main>
@@ -265,8 +367,6 @@
   <span>© 2026</span>
 </footer>
 
-<script src="scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
-<script src="site.js"></script>
+<script src="v2.js"></script>
 </body>
 </html>
