@@ -26,8 +26,12 @@
   --shadow: 0 2px 4px rgba(16, 40, 44, 0.06), 0 24px 60px -24px rgba(16, 40, 44, 0.32);
 
   /* the work room; v2.js swaps these per client */
-  --room: #3A0C16;
-  --room-accent: #F2B630;
+  --hero: #0B3D44;      /* deep brand teal: the hero and the start of the room (13 Nov) */
+  --hero-ink: #F4F8F7;
+  --hero-soft: rgba(244, 248, 247, 0.78);
+  --hero-accent: #7FD6DC;
+  --room: #0B3D44;
+  --room-accent: #7FD6DC;
   --room-ink: #F6F3EE;
   --room-soft: rgba(246, 243, 238, 0.74);
 }
@@ -84,6 +88,7 @@ a { color: inherit; }
 }
 .bar.is-scrolled .bar__inner { background: rgba(253,253,251,.82); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line), 0 12px 30px -18px rgba(16,40,44,.35); }
 .bar.is-dark .bar__inner { background: rgba(14,14,15,.55); color: #F6F3EE; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+.bar.is-dark:not(.is-scrolled) .bar__inner { background: transparent; box-shadow: none; }
 .brand { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
 .brand__sys { font-weight: 500; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: var(--teal-text); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; margin-left: 9px; }
 .bar.is-dark .brand__sys { color: inherit; border-color: rgba(255,255,255,.2); }
@@ -98,14 +103,24 @@ a { color: inherit; }
 /* --------------------------------------------------------------------- hero
    Type only (13 Nov, Jack): the promise, then straight into the work.       */
 .hero {
-  position: relative; max-width: var(--max); margin: 0 auto; text-align: center;
+  position: relative; isolation: isolate; text-align: center;
+  min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
   padding: clamp(96px, 12vh, 124px) var(--gutter) clamp(64px, 9vw, 120px);
+  background: var(--hero); color: var(--hero-ink);
 }
 .hero::before {
-  content: ""; position: absolute; inset: 20% 0 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(50% 45% at 50% 60%, rgba(79,179,188,.24), rgba(79,179,188,0) 70%);
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(55% 50% at 50% 45%, rgba(127,214,220,.16), rgba(127,214,220,0) 70%);
 }
-.hero__copy { display: flex; flex-direction: column; align-items: center; }
+.hero__copy { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+.hero .accent { color: var(--hero-accent); }
+.hero .byline, .hero .hero__sub { color: var(--hero-soft); }
+.hero .btn { background: var(--hero-ink); color: var(--hero); }
+.hero .btn--ghost { background: transparent; color: var(--hero-ink); box-shadow: inset 0 0 0 1.5px rgba(244,248,247,.35); }
+@media (hover: hover) and (pointer: fine) {
+  .hero .btn:hover { background: #fff; }
+  .hero .btn--ghost:hover { background: rgba(244,248,247,.1); }
+}
 .byline { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; color: var(--ink-soft); font-size: .98rem; }
 .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff, 0 4px 12px -4px rgba(0,0,0,.3); }
 .hero__title {
@@ -135,14 +150,13 @@ a { color: inherit; }
 /* --------------------------------------------------------------------- work */
 .work {
   position: relative; color: var(--room-ink); background: var(--room);
-  border-radius: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0 0;
-  padding: clamp(80px, 11vw, 150px) var(--gutter) clamp(40px, 6vw, 80px);
+  padding: clamp(40px, 6vw, 90px) var(--gutter) clamp(40px, 6vw, 80px);
   transition: background-color 900ms var(--ease), color 600ms var(--ease);
 }
 .work.is-light .frame { box-shadow: 0 50px 100px -40px rgba(40,30,10,.45), 0 0 0 1px rgba(0,0,0,.06); }
 .work::before { /* a soft pool of the client's accent, top right */
   content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: radial-gradient(60% 40% at 85% 0%, color-mix(in srgb, var(--room-accent) 16%, transparent), transparent 70%);
+  background: radial-gradient(60% 40% at 85% 0%, color-mix(in srgb, var(--room-accent) var(--pool, 16%), transparent), transparent 70%);
   transition: background 900ms var(--ease);
 }
 .work__head, .work__grid { position: relative; max-width: var(--max); margin: 0 auto; }

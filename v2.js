@@ -20,15 +20,17 @@
   function onScroll() {
     bar.classList.toggle('is-scrolled', scrollY > 30);
     var r = work.getBoundingClientRect();
-    // dark glass only while the room sits behind the middle of the bar (y ≈ 41)
-    bar.classList.toggle('is-dark', r.top < 41 && r.bottom > 41 && !work.classList.contains('is-light'));
+    // dark glass while the teal hero or a dark room sits behind the bar (y ≈ 41)
+    bar.classList.toggle('is-dark', r.bottom > 41 && (r.top >= 41 || !work.classList.contains('is-light')));
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   /* ------------------------------------------------------------ 2. the room */
-  var stages = d.querySelectorAll('.stage');
-  var links = {};
+  // the room opens in the hero's teal (.work__head carries it), then each
+  // client's colour fades in as their project reaches the middle of the screen
+  var stages = d.querySelectorAll('.work__head, .stage');
+  var links = {}, current = null;
   each('.index a', function (a) { links[a.getAttribute('data-for')] = a; });
   function light(stage) {
     work.style.setProperty('--room', stage.getAttribute('data-bg'));
@@ -37,10 +39,17 @@
     work.style.setProperty('--room-ink', stage.getAttribute('data-ink') || '#F6F3EE');
     work.style.setProperty('--room-soft', stage.getAttribute('data-soft') || 'rgba(246,243,238,.74)');
     work.classList.toggle('is-light', stage.hasAttribute('data-light'));
+    // no accent pool while the room is still the hero's teal, so there's no seam
+    work.style.setProperty('--pool', stage === stages[0] ? '0%' : '16%');
+    current = stage;
     onScroll();
     for (var k in links) links[k].classList.toggle('is-current', k === stage.id);
   }
   if (stages.length) light(stages[0]);
+  // back near the top, the room returns to the hero's teal
+  addEventListener('scroll', function () {
+    if (current !== stages[0] && work.getBoundingClientRect().top > innerHeight * 0.5) light(stages[0]);
+  }, { passive: true });
   if (HAS_IO) {
     // a thin band across the middle of the screen decides whose room it is
     var roomIO = new IntersectionObserver(function (entries) {
