@@ -122,54 +122,6 @@
     }, 900);
   }
 
-  /* ------------------------------------------------------ 6. the hero screen
-     Plays GBSC → Phoenix → Mollys → Littlefield → Alexander → GBSC once, after the
-     screen has settled, then stops on GBSC. A tab click takes over for good.
-     Phones skip Alexander (his film page has no phone capture).            */
-  var screen = d.querySelector('[data-screen]');
-  if (screen) {
-    var HOLD = 2200;
-    var urlEl = screen.querySelector('[data-url]');
-    var tabs = screen.querySelectorAll('.tab');
-    var timer = null, taken = false;
-    var phone = matchMedia('(max-width: 760px)').matches;
-    function show(k) {
-      each('[data-screen] .slide', function (sl) { sl.classList.toggle('is-on', sl.getAttribute('data-k') === k); });
-      Array.prototype.forEach.call(tabs, function (t) {
-        var on = t.getAttribute('data-k') === k;
-        t.classList.toggle('is-on', on);
-        t.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      var sl = screen.querySelector('.screen__browser .slide[data-k="' + k + '"]');
-      if (urlEl && sl) urlEl.textContent = sl.getAttribute('data-url');
-    }
-    Array.prototype.forEach.call(tabs, function (t) {
-      t.addEventListener('click', function () {
-        taken = true; clearTimeout(timer); screen.classList.remove('is-playing');
-        show(t.getAttribute('data-k'));
-      });
-    });
-    var order = phone ? ['gbsc', 'phoenix', 'mollys', 'littlefield', 'gbsc'] : ['gbsc', 'phoenix', 'mollys', 'littlefield', 'alexander', 'gbsc'];
-    screen.style.setProperty('--hold', HOLD + 'ms');
-    if (!REDUCE) {
-      var step = 0;
-      var next = function () {
-        if (taken) return;
-        step++;
-        if (step >= order.length) { screen.classList.remove('is-playing'); return; }
-        show(order[step]);
-        // restart the lit tab's timer bar
-        screen.classList.remove('is-playing'); void screen.offsetWidth;
-        if (step < order.length - 1) { screen.classList.add('is-playing'); timer = setTimeout(next, HOLD); }
-      };
-      setTimeout(function () {
-        if (taken) return;
-        screen.classList.add('is-playing');
-        timer = setTimeout(next, HOLD);
-      }, 1700); // after the screen has settled
-    }
-  }
-
   /* --------------------------------------------------------------- wire it */
   // The whole project header arrives together, as soon as it is on screen.
   arrive('.stage', 0, null, '0px 0px -12% 0px');

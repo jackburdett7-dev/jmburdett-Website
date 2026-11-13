@@ -2,7 +2,7 @@
    jmburdett · v2 "showcase" (9 Nov 2026, branch redesign/showcase)
    Idea: the page is a gallery of real client work. The work section is one
    dark room whose light turns to each client's own colour as you reach them.
-   Motion plays once and then rests: the screen settles and plays once, names rise, each
+   Motion plays once and then rests: names rise, each
    before/after sweeps once to hint it can be dragged, each phone scrolls
    itself once. Nothing loops, nothing follows the pointer, no smooth-scroll.
    ========================================================================== */
@@ -96,8 +96,7 @@ a { color: inherit; }
 }
 
 /* --------------------------------------------------------------------- hero
-   One giant screen: the promise on top, then a big browser frame that rises
-   in tilted, settles flat, and plays the four sites through once.           */
+   Type only (13 Nov, Jack): the promise, then straight into the work.       */
 .hero {
   position: relative; max-width: var(--max); margin: 0 auto; text-align: center;
   padding: clamp(96px, 12vh, 124px) var(--gutter) clamp(64px, 9vw, 120px);
@@ -124,44 +123,7 @@ a { color: inherit; }
 .js .hero__title .line:nth-child(2) > span { animation-delay: 110ms; }
 @keyframes rise { to { transform: none; } }
 
-.screen { margin: clamp(36px, 4vw, 52px) auto 0; max-width: 1100px; perspective: 1800px; }
-.screen__tilt { transform-origin: 50% 0%; }
-.js .screen__tilt { animation: settle 1500ms var(--ease) 450ms both; }
-@keyframes settle {
-  from { transform: translateY(90px) rotateX(26deg) scale(.9); opacity: 0; }
-  40%  { opacity: 1; }
-  to   { transform: none; opacity: 1; }
-}
-.screen__browser { position: relative; box-shadow: 0 2px 4px rgba(16,40,44,.06), 0 60px 120px -50px rgba(16,40,44,.55); }
-.frame__live { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: rgba(14,124,134,.1); color: var(--teal-text); font-size: .72rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-.slides { position: relative; aspect-ratio: 16 / 10; background: #fff; }
-.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms var(--ease); }
-.slide.is-on { opacity: 1; z-index: 1; }
-.slide img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.js .slide.is-on img { animation: drift 2600ms var(--ease) both; }
-@keyframes drift { from { transform: scale(1.035); } to { transform: none; } }
-.screen__phone { width: min(76vw, 300px); margin: 0 auto; }
-.screen__phone .slides { aspect-ratio: 390 / 844; border-radius: 30px; overflow: hidden; }
-
-/* the four names under the screen: a timer while it plays, then a choice */
-.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
-.tab {
-  position: relative; overflow: hidden; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer;
-  background: rgba(18,24,26,.05); color: var(--ink-soft); font: 500 .95rem/1 var(--text);
-  transition: background-color 250ms var(--ease), color 250ms var(--ease);
-}
-.tab span { position: relative; z-index: 1; }
-.tab i { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--teal); }
-.tab.is-on { background: var(--ink); color: #fff; }
-.screen.is-playing .tab.is-on i { animation: tabfill var(--hold, 2200ms) linear forwards; }
-@keyframes tabfill { to { width: 100%; } }
-@media (hover: hover) and (pointer: fine) { .tab:not(.is-on):hover { background: rgba(18,24,26,.1); color: var(--ink); } }
-@media (max-width: 760px) {
-  .hero { padding-top: 104px; }
-  .tab[data-phone-skip] { display: none; }
-  .tabs { gap: 6px; }
-  .tab { padding: 0 14px; font-size: .88rem; }
-}
+@media (max-width: 760px) { .hero { padding-top: 104px; } }
 
 .frame__bar { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; font-size: .8rem; color: var(--ink-soft); background: var(--surface); border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; }
 .frame__bar i, .frame__bar i::before, .frame__bar i::after { width: 8px; height: 8px; border-radius: 50%; background: rgba(18,24,26,.15); flex: none; }
@@ -191,7 +153,7 @@ a { color: inherit; }
 .work__grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(56px, 8vw, 110px); }
 
 /* the index: where you are among the four, and a way to jump */
-.index { position: sticky; top: 110px; align-self: start; }
+.index { position: sticky; top: max(110px, calc(50vh - 116px)); align-self: start; } /* sits halfway down the screen (13 Nov, Jack) */
 .index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: p; }
 .index a {
   display: flex; align-items: baseline; gap: 12px; padding: 9px 0; text-decoration: none;
@@ -354,6 +316,5 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .hero__title .line > span, .js .stage__name .line > span { transform: none; }
-  .js .screen__tilt { opacity: 1; transform: none; }
   .js .stage .frame--browser, .js .stage .phone-scroll, .js .stage .frame--phone.phone-only, .js [data-in] { opacity: 1; transform: none; }
 }
