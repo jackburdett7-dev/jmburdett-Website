@@ -123,7 +123,7 @@
   }
 
   /* ------------------------------------------------------ 6. the hero screen
-     Plays GBSC → Littlefield → Mollys → Alexander → GBSC once, after the
+     Plays GBSC → Phoenix → Mollys → Littlefield → Alexander → GBSC once, after the
      screen has settled, then stops on GBSC. A tab click takes over for good.
      Phones skip Alexander (his film page has no phone capture).            */
   var screen = d.querySelector('[data-screen]');
@@ -149,7 +149,7 @@
         show(t.getAttribute('data-k'));
       });
     });
-    var order = phone ? ['gbsc', 'littlefield', 'mollys', 'gbsc'] : ['gbsc', 'littlefield', 'mollys', 'alexander', 'gbsc'];
+    var order = phone ? ['gbsc', 'phoenix', 'mollys', 'littlefield', 'gbsc'] : ['gbsc', 'phoenix', 'mollys', 'littlefield', 'alexander', 'gbsc'];
     screen.style.setProperty('--hold', HOLD + 'ms');
     if (!REDUCE) {
       var step = 0;
