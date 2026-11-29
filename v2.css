@@ -160,6 +160,8 @@ a { color: inherit; }
   transition: background 900ms var(--ease);
 }
 .work__head, .work__grid { position: relative; max-width: var(--max); margin: 0 auto; }
+/* industry pages open straight on the work (29 Nov): room for the fixed bar above the title */
+.work--top { padding-top: clamp(120px, 14vw, 180px); }
 .work__title { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.2rem); line-height: 1; letter-spacing: -.045em; max-width: 14ch; }
 .work__title .soft { color: var(--room-soft); }
 .work__lede { margin: 22px 0 0; color: var(--room-soft); font-size: 1.1rem; }
@@ -264,6 +266,29 @@ a { color: inherit; }
   .stage__foot { grid-template-columns: 1fr; }
   .js .stage .frame--phone.phone-only { opacity: 0; transform: translateY(60px); transition: opacity 900ms var(--ease), transform 1100ms var(--ease); }
   .stage.is-in .frame--phone.phone-only { opacity: 1; transform: none; }
+}
+
+/* a client who has signed but isn't live yet: a label, not a link */
+.visit--soon { cursor: default; opacity: .85; }
+.visit--soon:hover { background: transparent; color: var(--room-ink); }
+
+/* ------------------------------------------------- who I work with (29 Nov) */
+.for { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 10vw, 140px) var(--gutter) 0; }
+.for__lede { margin-top: 16px; }
+.for__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: clamp(14px, 2vw, 22px); margin-top: clamp(32px, 5vw, 56px); }
+.for__card {
+  position: relative; display: flex; flex-direction: column; gap: 8px; min-height: 200px;
+  padding: 26px 26px 24px; border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow);
+  text-decoration: none; transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.for__name { font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 1.1rem + .6vw, 1.6rem); letter-spacing: -.025em; padding-right: 44px; }
+.for__line { color: var(--ink-soft); }
+.for__sites { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); color: var(--teal-text); font-size: .92rem; }
+.for__go { position: absolute; top: 22px; right: 22px; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(14,124,134,.1); color: var(--teal-text); font-size: 1.05rem; transition: transform 200ms var(--ease); }
+.js .for__card[data-in].is-in:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  .js .for__card[data-in].is-in:hover, .for__card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(16,40,44,.06), 0 30px 70px -24px rgba(16,40,44,.4); }
+  .for__card:hover .for__go { transform: translateX(3px); }
 }
 
 /* ---------------------------------------------------------------------- how */

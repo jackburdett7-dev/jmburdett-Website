@@ -4,6 +4,18 @@ Single-page credibility site for **JMBurdett Systems** at **jmburdett.com** (the
 now: site and client email). Static HTML/CSS/JS, no build step. Pushes to `main` auto-deploy on
 Vercel.
 
+## Pages are generated (29 Nov 2026)
+`index.html`, `salons/`, `groomers/`, `trades/`, `clubs/` and `creative/` (Alexander) are all built by `py _src/build.py` from
+`_src/layout.html` (shared: bar, hero, How it works, About, FAQ, Book a call) and one showcase per client
+in `_src/stages/`. **Edit those, then rebuild; never hand-edit the generated pages.** The homepage shows
+three featured sites (GBSC, Phoenix, Mollys' Mops; live sites only) plus "Who I work with" cards to the four industry pages.
+Clients signed but not live (Beauty at the Barn, JMD) show "Going live soon" with no link: swap in the live
+link in their stage file at go-live. `_src/` and this README are kept off the live site by `.vercelignore`.
+The scrollcraft working copy (below) is stale since mid-November; this repo is the source.
+
+**Prices (29 Nov, Jack):** the FAQ now shows a "from" price (£250 + £18 a month, twelfth month free when
+paid yearly). This replaces the old "no prices on the page" rule.
+
 ## Where it is built
 First built with the **scroll-craft** skill. The working copy, brief, build report and verification
 screenshots live outside this repo, in `C:/Users/jackb/scrollcraft/builds/jmburdett/`
@@ -52,6 +64,6 @@ jackburdett-site/
 - Only real, live sites in Recent work otherwise. Alexander's is a friend's site built unpaid: it says "a
   friend's", never "client".
 - No claims about what "most clients" do beyond what is true (a club, a riding school, trades).
-- No figures, no turnaround promises, no prices on the page.
+- No figures and no turnaround promises. Prices: only the "from" price in the FAQ.
 - privacy.html and terms.html still describe the Lead Assistant and the AI providers on purpose:
   the GBSC chatbot is still live and those pages must stay accurate. Update them when it comes off.
