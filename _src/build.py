@@ -35,7 +35,7 @@ INDUSTRIES = [
 PAGES = {
     "home": dict(
         path="/", out="index.html",
-        title="JMBurdett Systems · Websites for local businesses",
+        title="JMBurdett · Websites for local businesses",
         desc="Jack Burdett designs, builds and looks after websites for salons, dog groomers, trades, clubs and small local businesses. Surrey, UK.",
         byline="Jack Burdett · Surrey · I build every site myself",
         h1=("Your website,", "done for you."),
@@ -46,7 +46,7 @@ PAGES = {
     ),
     "salons": dict(
         path="/salons/", out="salons/index.html",
-        title="Salon and beauty websites · JMBurdett Systems",
+        title="Salon and beauty websites · JMBurdett",
         desc="Websites for hair salons, lash and nail techs, brow artists and aesthetics clinics, designed, built and looked after by Jack Burdett.",
         byline="Hair, lashes, nails, brows and aesthetics",
         h1=("Salon websites,", "done for you."),
@@ -57,7 +57,7 @@ PAGES = {
     ),
     "groomers": dict(
         path="/groomers/", out="groomers/index.html",
-        title="Dog groomer websites · JMBurdett Systems",
+        title="Dog groomer websites · JMBurdett",
         desc="Websites for dog groomers: prices by dog size, your photos and reviews, and booking requests straight to your phone. Built and looked after by Jack Burdett.",
         byline="Grooming salons and one-to-one groomers",
         h1=("Dog groomer websites,", "done for you."),
@@ -68,7 +68,7 @@ PAGES = {
     ),
     "trades": dict(
         path="/trades/", out="trades/index.html",
-        title="Websites for builders and trades · JMBurdett Systems",
+        title="Websites for builders and trades · JMBurdett",
         desc="Websites for builders and local trades: your projects, your area and your reviews, with a quote request that comes straight to you. Built by Jack Burdett.",
         byline="Builders and local trades",
         h1=("Trade websites,", "done for you."),
@@ -79,7 +79,7 @@ PAGES = {
     ),
     "clubs": dict(
         path="/clubs/", out="clubs/index.html",
-        title="Websites for clubs and activities · JMBurdett Systems",
+        title="Websites for clubs and activities · JMBurdett",
         desc="Websites for sports clubs, riding schools and classes: news, photos, prices and sign-ups the club updates itself. Built and looked after by Jack Burdett.",
         byline="Sports clubs, riding schools and classes",
         h1=("Club websites,", "done for you."),
@@ -90,7 +90,7 @@ PAGES = {
     ),
     "creative": dict(
         path="/creative/", out="creative/index.html",
-        title="Portfolio websites for creatives · JMBurdett Systems",
+        title="Portfolio websites for creatives · JMBurdett",
         desc="Portfolio websites for photographers, film-makers and artists, where the work fills the screen. Built by Jack Burdett.",
         byline="Photographers, film-makers and artists",
         h1=("Portfolio websites,", "done for you."),
