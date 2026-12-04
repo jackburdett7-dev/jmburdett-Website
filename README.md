@@ -8,7 +8,9 @@ Vercel.
 `index.html`, `salons/`, `groomers/`, `trades/`, `clubs/` and `creative/` (Alexander) are all built by `py _src/build.py` from
 `_src/layout.html` (shared: bar, hero, How it works, About, FAQ, Book a call) and one showcase per client
 in `_src/stages/`. **Edit those, then rebuild; never hand-edit the generated pages.** The homepage shows
-three featured sites (GBSC, Phoenix, Mollys' Mops; live sites only) plus "Who I work with" cards to the four industry pages.
+five featured sites (GBSC, The Hair Club, Phoenix, Mollys' Mops, JMD; JMD added 4 Dec while still "Going live soon") plus the
+**Portfolio** section (4 Dec): industry rows beside a browser frame that shows a site from the row hovered or focused,
+stepping through each once on arrival (v2.js section 6). The industry pages reuse it as "Other businesses I work with".
 Clients signed but not live (Beauty at the Barn, JMD) show "Going live soon" with no link: swap in the live
 link in their stage file at go-live. `_src/` and this README are kept off the live site by `.vercelignore`.
 The scrollcraft working copy (below) is stale since mid-November; this repo is the source.
