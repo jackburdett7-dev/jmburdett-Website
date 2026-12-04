@@ -138,4 +138,33 @@
   arrive('[data-ba]', 0.5, function (ba, still) { if (!still && ba.offsetParent !== null) setTimeout(ba._sweep, 400); });
   arrive('[data-scroll]', 0.5, function (f, still) { if (!still && f.offsetParent !== null) autoscroll(f); });
   arrive('[data-in]', 0.25);
+
+  /* ---------------------------------------------------------- 6. portfolio */
+  // Hover or focus a row and the frame shows a site from that industry. When the section first
+  // arrives it steps through each industry once, then rests on the first. Never loops.
+  Array.prototype.forEach.call(d.querySelectorAll('[data-pf]'), function (pf) {
+    var rows = pf.querySelectorAll('.pf__row'), shots = pf.querySelectorAll('.pf__shot');
+    var touched = false, timer;
+    function show(key) {
+      Array.prototype.forEach.call(rows, function (r) { r.classList.toggle('is-on', r.getAttribute('data-shot') === key); });
+      Array.prototype.forEach.call(shots, function (s) { s.classList.toggle('is-on', s.getAttribute('data-shot') === key); });
+    }
+    function take(e) { touched = true; clearTimeout(timer); show(e.currentTarget.getAttribute('data-shot')); }
+    Array.prototype.forEach.call(rows, function (r) { r.addEventListener('mouseenter', take); r.addEventListener('focus', take); });
+    if (REDUCE || !HAS_IO || !window.matchMedia('(min-width: 861px)').matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      var i = 0;
+      (function step() {
+        timer = setTimeout(function () {
+          if (touched) return;
+          i += 1;
+          show(rows[i % rows.length].getAttribute('data-shot'));
+          if (i < rows.length) step();
+        }, 1600);
+      })();
+    }, { threshold: 0.6 });
+    io.observe(pf);
+  });
 })();

@@ -95,7 +95,7 @@
     <a class="brand" href="/" aria-label="JMBurdett Systems, home page">JMBURDETT<span class="brand__sys">Systems</span></a>
     <nav class="bar__nav" aria-label="Main">
       <a href="#work">Work</a>
-      <a class="desk" href="#for">Who I work with</a>
+      <a class="desk" href="#for">Portfolio</a>
       <a class="desk" href="#how">How it works</a>
       <a class="desk" href="#faq">Questions</a>
     </nav>
@@ -216,35 +216,59 @@
     </div>
   </section>
 
-  <!-- WHO I WORK WITH: one page per kind of business -->
-  <section class="for" id="for" aria-labelledby="for-title">
+  <!-- PORTFOLIO: one page per kind of business -->
+  <section class="for pf" id="for" aria-labelledby="for-title">
     <h2 class="h2" id="for-title">Other businesses I work with</h2>
     <p class="body for__lede">The same way of working, for other kinds of local business.</p>
-    <div class="for__grid">
-      <a class="for__card" href="/salons/" data-in>
-        <span class="for__name">Salons &amp; beauty</span>
-        <span class="for__line">Hair, lashes, nails, brows and aesthetics.</span>
-        <span class="for__sites">Phoenix Lashes, The Hair Club</span>
-        <span class="for__go" aria-hidden="true">→</span>
-      </a>
-      <a class="for__card" href="/groomers/" data-in>
-        <span class="for__name">Dog groomers</span>
-        <span class="for__line">Grooming salons and one-to-one groomers.</span>
-        <span class="for__sites">Mollys' Mops</span>
-        <span class="for__go" aria-hidden="true">→</span>
-      </a>
-      <a class="for__card" href="/trades/" data-in>
-        <span class="for__name">Trades &amp; builders</span>
-        <span class="for__line">Builders and local trades.</span>
-        <span class="for__sites">JMD Property Solutions</span>
-        <span class="for__go" aria-hidden="true">→</span>
-      </a>
-      <a class="for__card" href="/creative/" data-in>
-        <span class="for__name">Creative portfolios</span>
-        <span class="for__line">Photographers, film-makers and artists.</span>
-        <span class="for__sites">Alexander M. Lucas</span>
-        <span class="for__go" aria-hidden="true">→</span>
-      </a>
+    <div class="pf__grid" data-pf>
+      <ul class="pf__list">
+        <li class="pf__item" data-in><a class="pf__row is-on" href="/salons/" data-shot="salons">
+          <img class="pf__thumb" src="/assets/v2/hairclub-800.webp" width="800" height="500" alt="" loading="lazy">
+          <span class="pf__name">Salons &amp; beauty</span>
+          <span class="pf__line">Hair, lashes, nails, brows and aesthetics.</span>
+          <span class="pf__sites">Phoenix Lashes, The Hair Club</span>
+          <span class="pf__go" aria-hidden="true">→</span>
+        </a></li>
+        <li class="pf__item" data-in><a class="pf__row" href="/groomers/" data-shot="groomers">
+          <img class="pf__thumb" src="/assets/v2/mollys-800.webp" width="800" height="500" alt="" loading="lazy">
+          <span class="pf__name">Dog groomers</span>
+          <span class="pf__line">Grooming salons and one-to-one groomers.</span>
+          <span class="pf__sites">Mollys' Mops</span>
+          <span class="pf__go" aria-hidden="true">→</span>
+        </a></li>
+        <li class="pf__item" data-in><a class="pf__row" href="/trades/" data-shot="trades">
+          <img class="pf__thumb" src="/assets/v2/jmd-800.webp" width="800" height="500" alt="" loading="lazy">
+          <span class="pf__name">Trades &amp; builders</span>
+          <span class="pf__line">Builders and local trades.</span>
+          <span class="pf__sites">JMD Property Solutions</span>
+          <span class="pf__go" aria-hidden="true">→</span>
+        </a></li>
+        <li class="pf__item" data-in><a class="pf__row" href="/creative/" data-shot="creative">
+          <img class="pf__thumb" src="/assets/v2/alexander-800.webp" width="800" height="500" alt="" loading="lazy">
+          <span class="pf__name">Creative portfolios</span>
+          <span class="pf__line">Photographers, film-makers and artists.</span>
+          <span class="pf__sites">Alexander M. Lucas</span>
+          <span class="pf__go" aria-hidden="true">→</span>
+        </a></li>
+      </ul>
+      <div class="pf__view" aria-hidden="true">
+        <figure class="pf__shot is-on" data-shot="salons">
+          <span class="pf__bar"><i></i>thehairclub.info</span>
+          <img src="/assets/v2/hairclub-800.webp" srcset="/assets/v2/hairclub-800.webp 800w, /assets/v2/hairclub-1440.webp 1440w" sizes="(max-width: 1200px) 50vw, 640px" width="1440" height="900" alt="" loading="lazy">
+        </figure>
+        <figure class="pf__shot" data-shot="groomers">
+          <span class="pf__bar"><i></i>mollysmops.co.uk</span>
+          <img src="/assets/v2/mollys-800.webp" srcset="/assets/v2/mollys-800.webp 800w, /assets/v2/mollys-1440.webp 1440w" sizes="(max-width: 1200px) 50vw, 640px" width="1440" height="900" alt="" loading="lazy">
+        </figure>
+        <figure class="pf__shot" data-shot="trades">
+          <span class="pf__bar"><i></i>JMD Property Solutions · preview</span>
+          <img src="/assets/v2/jmd-800.webp" srcset="/assets/v2/jmd-800.webp 800w, /assets/v2/jmd-1440.webp 1440w" sizes="(max-width: 1200px) 50vw, 640px" width="1440" height="900" alt="" loading="lazy">
+        </figure>
+        <figure class="pf__shot" data-shot="creative">
+          <span class="pf__bar"><i></i>alexandermlucas.com</span>
+          <img src="/assets/v2/alexander-800.webp" srcset="/assets/v2/alexander-800.webp 800w, /assets/v2/alexander-1440.webp 1440w" sizes="(max-width: 1200px) 50vw, 640px" width="1440" height="900" alt="" loading="lazy">
+        </figure>
+      </div>
     </div>
   </section>
 

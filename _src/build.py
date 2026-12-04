@@ -3,7 +3,7 @@ Builds jmburdett.com's pages from one template (29 Nov 2026).
 
     py _src/build.py
 
-Writes index.html (home: three featured sites + "Who I work with") and one page per industry:
+Writes index.html (home: five featured sites + "Portfolio") and one page per industry:
 salons/, groomers/, trades/, clubs/, creative/. Only the home page has the hero;
 the industry pages open straight on the work. Every page shares layout.html, so How it works, About, the
 FAQ and Book a call are edited once there. Each client's showcase is one file in stages/.
@@ -23,12 +23,13 @@ NAMES = {"gbsc": "Guildford Baseball", "phoenix": "Phoenix Lashes", "hairclub": 
          "barn": "Beauty at the Barn", "mollys": "Mollys' Mops", "littlefield": "Littlefield Manor",
          "jmd": "JMD Property Solutions", "alexander": "Alexander M. Lucas"}
 
+# (slug, name, line, sites, screenshot shown in the portfolio preview, address on its browser bar)
 INDUSTRIES = [
-    ("salons", "Salons &amp; beauty", "Hair, lashes, nails, brows and aesthetics.", "Phoenix Lashes, The Hair Club"),
-    ("groomers", "Dog groomers", "Grooming salons and one-to-one groomers.", "Mollys' Mops"),
-    ("trades", "Trades &amp; builders", "Builders and local trades.", "JMD Property Solutions"),
-    ("clubs", "Clubs &amp; activities", "Sports clubs, riding schools and classes.", "Guildford Baseball, Littlefield Manor"),
-    ("creative", "Creative portfolios", "Photographers, film-makers and artists.", "Alexander M. Lucas"),
+    ("salons", "Salons &amp; beauty", "Hair, lashes, nails, brows and aesthetics.", "Phoenix Lashes, The Hair Club", "hairclub", "thehairclub.info"),
+    ("groomers", "Dog groomers", "Grooming salons and one-to-one groomers.", "Mollys' Mops", "mollys", "mollysmops.co.uk"),
+    ("trades", "Trades &amp; builders", "Builders and local trades.", "JMD Property Solutions", "jmd", "JMD Property Solutions · preview"),
+    ("clubs", "Clubs &amp; activities", "Sports clubs, riding schools and classes.", "Guildford Baseball, Littlefield Manor", "gbsc", "guildfordbaseball.uk"),
+    ("creative", "Creative portfolios", "Photographers, film-makers and artists.", "Alexander M. Lucas", "alexander", "alexandermlucas.com"),
 ]
 
 PAGES = {
@@ -41,7 +42,7 @@ PAGES = {
         sub="I design, build and look after websites for salons, dog groomers, trades and clubs. You see it working before it goes live, and I handle the changes after.",
         work_title='Sites I&rsquo;ve built, <span class="soft">live today.</span>',
         work_lede="On Guildford Baseball, drag across to see what the club had before.",
-        stages=["gbsc", "phoenix", "mollys"],
+        stages=["gbsc", "hairclub", "phoenix", "mollys", "jmd"],
     ),
     "salons": dict(
         path="/salons/", out="salons/index.html",
@@ -142,26 +143,38 @@ def work_body(stages):
 
 
 def for_section(current=None):
-    cards = []
-    for slug, name, line, sites in INDUSTRIES:
-        if slug == current:
-            continue
-        cards.append(f'''      <a class="for__card" href="/{slug}/" data-in>
-        <span class="for__name">{name}</span>
-        <span class="for__line">{line}</span>
-        <span class="for__sites">{sites}</span>
-        <span class="for__go" aria-hidden="true">→</span>
-      </a>''')
-    title = "Who I work with" if current is None else "Other businesses I work with"
-    lede = ("Pick yours to see the sites I&rsquo;ve built for businesses like it."
+    """Portfolio (4 Dec 2026, Jack): a list of industries beside one browser frame. Hovering or
+    focusing a row shows a site from that industry; on arrival it steps through each once, then rests."""
+    rows, shots = [], []
+    items = [i for i in INDUSTRIES if i[0] != current]
+    for n, (slug, name, line, sites, shot, bar) in enumerate(items):
+        on = " is-on" if n == 0 else ""
+        rows.append(f'''        <li class="pf__item" data-in><a class="pf__row{on}" href="/{slug}/" data-shot="{slug}">
+          <img class="pf__thumb" src="/assets/v2/{shot}-800.webp" width="800" height="500" alt="" loading="lazy">
+          <span class="pf__name">{name}</span>
+          <span class="pf__line">{line}</span>
+          <span class="pf__sites">{sites}</span>
+          <span class="pf__go" aria-hidden="true">→</span>
+        </a></li>''')
+        shots.append(f'''        <figure class="pf__shot{on}" data-shot="{slug}">
+          <span class="pf__bar"><i></i>{bar}</span>
+          <img src="/assets/v2/{shot}-800.webp" srcset="/assets/v2/{shot}-800.webp 800w, /assets/v2/{shot}-1440.webp 1440w" sizes="(max-width: 1200px) 50vw, 640px" width="1440" height="900" alt="" loading="lazy">
+        </figure>''')
+    title = "Portfolio" if current is None else "Other businesses I work with"
+    lede = ("Pick your kind of business to see the sites I&rsquo;ve built for it."
             if current is None else "The same way of working, for other kinds of local business.")
     return f'''
-  <!-- WHO I WORK WITH: one page per kind of business -->
-  <section class="for" id="for" aria-labelledby="for-title">
+  <!-- PORTFOLIO: one page per kind of business -->
+  <section class="for pf" id="for" aria-labelledby="for-title">
     <h2 class="h2" id="for-title">{title}</h2>
     <p class="body for__lede">{lede}</p>
-    <div class="for__grid">
-{chr(10).join(cards)}
+    <div class="pf__grid" data-pf>
+      <ul class="pf__list">
+{chr(10).join(rows)}
+      </ul>
+      <div class="pf__view" aria-hidden="true">
+{chr(10).join(shots)}
+      </div>
     </div>
   </section>
 '''
