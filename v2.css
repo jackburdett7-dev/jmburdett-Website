@@ -357,3 +357,22 @@ a { color: inherit; }
   .js .hero__title .line > span, .js .stage__name .line > span { transform: none; }
   .js .stage .frame--browser, .js .stage .phone-scroll, .js .stage .frame--phone.phone-only, .js [data-in] { opacity: 1; transform: none; }
 }
+
+/* --------------------------------------------------------------- intro (3 Dec)
+   A teal pen writes the wordmark on a cream cover; the cover lifts and the word
+   flies into the bar. Armed by the head script, run by intro.js, once a visit. */
+.intro { display: none; }
+.intro-on .intro, .intro.is-run { display: block; position: fixed; inset: 0; z-index: 100; }
+.intro.is-out { opacity: 0; transition: opacity 240ms ease; pointer-events: none; }
+.intro__panel { position: absolute; inset: 0; background: var(--canvas); will-change: transform; }
+.intro__word { position: absolute; left: 0; top: 0; overflow: visible; color: var(--ink); visibility: hidden; transform-origin: 0 0; will-change: transform; }
+.intro.is-run .intro__word { visibility: visible; }
+.intro__word path { fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; transition: stroke-opacity 180ms ease; }
+.intro__word path.fill { fill: currentColor; fill-rule: evenodd; fill-opacity: 0; stroke: none; transition: fill-opacity 180ms ease; }
+.intro__word g.is-filled path.fill { fill-opacity: 1; }
+.intro__word g.is-filled path { stroke-opacity: 0; }
+.intro__pen { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 5px rgba(14,124,134,.16); opacity: 0; transition: opacity 160ms ease, scale 160ms ease; }
+.intro__pen.is-on { opacity: 1; }
+.intro__pen.is-off { opacity: 0; scale: .5; }
+.intro-hold .bar .brand { opacity: 0; }
+.intro-on .hero__title .line > span { animation-play-state: paused; }

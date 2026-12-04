@@ -22,6 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/v2.css">
 <script>document.documentElement.classList.add('js');</script>
+<script>/* opening intro: once a visit, never with reduced motion (intro.js) */(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('jmb-intro'))return;h.classList.add('intro-on','intro-hold');setTimeout(function(){h.classList.remove('intro-on','intro-hold')},8000)}catch(e){}})(document.documentElement);</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,6 +51,43 @@
 </script>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+<div class="intro__panel"></div>
+<svg class="intro__word" viewBox="-40 -40 6322 830" aria-hidden="true">
+  <g data-l="J">
+    <path d="M303 749Q220 749 159.5 717.5Q99 686 66.5 626Q34 566 34 480V443H196V489Q196 537 224.5 566.5Q253 596 302.5 596Q352 596 380.5 566.5Q409 537 409 489V143H119V0H573V480Q573 566 540.5 626Q508 686 447.5 717.5Q387 749 303 749Z"/>
+  </g>
+  <g data-l="M">
+    <path d="M705 730V0H931L1098 410H1117L1282 0H1512V730H1350V167L1180 582H1024L855 171V730Z"/>
+  </g>
+  <g data-l="B">
+    <path d="M1656 735V-6H1930Q2056 -6 2123.5 47Q2191 100 2191 198V213Q2191 281 2156 322Q2141 340 2121 354Q2161 372 2187 403Q2221 444 2221 514V528Q2221 593 2191 639.5Q2161 686 2103 710.5Q2045 735 1959 735Z"/>
+    <path d="M1816 424V607H1967Q2013 607 2036 583Q2059 559 2059 515Q2059 471 2036 447.5Q2013 424 1967 424Z"/>
+    <path d="M1816 122V300H1940Q1987 300 2008 276Q2029 252 2029 212Q2029 170 2008 146Q1987 122 1940 122Z"/>
+  </g>
+  <g data-l="U">
+    <path d="M2634.2 749.5Q2530.8 749.5 2459.5 710.6Q2388.2 671.8 2351.1 600.8Q2314 529.8 2314 433.2V0H2478V439.2Q2478 486.8 2496.2 522.4Q2514.5 558 2549.2 577.2Q2584 596.5 2634.2 596.5Q2684.5 596.5 2719.1 577.4Q2753.8 558.2 2771.6 523Q2789.5 487.8 2789.5 439.2V0H2953.5V433.2Q2953.5 529.8 2916.9 600.8Q2880.2 671.8 2809.1 710.6Q2738 749.5 2634.2 749.5Z"/>
+  </g>
+  <g data-l="R">
+    <path d="M3084 730V-6H3371Q3462 -6 3529 21.5Q3596 49 3632 103Q3668 157 3668 239V255Q3668 336 3631 389Q3595 442 3530 469L3717 730H3527L3367 496H3248V730Z"/>
+    <path d="M3248 133V367H3384Q3420 367 3446.5 352.5Q3473 338 3487.5 311.5Q3502 285 3502 250Q3502 215 3487.5 188.5Q3473 162 3446.5 147.5Q3420 133 3384 133Z"/>
+  </g>
+  <g data-l="D">
+    <path d="M3794 734V-6H4065Q4164 -6 4238 23Q4312 52 4362 102Q4412 152 4436.5 216.5Q4461 281 4461 352V374Q4461 440 4436.5 504.5Q4412 569 4362 620.5Q4312 672 4238 703Q4164 734 4065 734Z"/>
+    <path d="M3958 147V581H4074Q4125 581 4166 565.5Q4207 550 4236 521.5Q4265 493 4280 452.5Q4295 412 4295 363Q4295 312 4280 272Q4265 232 4236 204Q4207 176 4166 161.5Q4125 147 4074 147Z"/>
+  </g>
+  <g data-l="E">
+    <path d="M4555 730V0H5007V136H4715V291H4991V427H4715V594H5014V730Z"/>
+  </g>
+  <g data-l="T">
+    <path d="M5274 730V143H5069V0H5644V143H5438V730Z"/>
+  </g>
+  <g data-l="T">
+    <path d="M5872 730V143H5667V0H6242V143H6036V730Z"/>
+  </g>
+</svg>
+<span class="intro__pen"></span>
+</div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="bar" id="bar">
@@ -248,6 +286,7 @@
   <span>© 2026</span>
 </footer>
 
+<script src="/intro.js"></script>
 <script src="/v2.js"></script>
 </body>
 </html>
