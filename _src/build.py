@@ -166,12 +166,14 @@ def for_section(current=None):
     return f'''
   <!-- PORTFOLIO: one page per kind of business -->
   <section class="for pf" id="for" aria-labelledby="for-title">
-    <h2 class="h2" id="for-title">{title}</h2>
-    <p class="body for__lede">{lede}</p>
     <div class="pf__grid" data-pf>
+      <div class="pf__side">
+      <h2 class="h2" id="for-title">{title}</h2>
+      <p class="body for__lede">{lede}</p>
       <ul class="pf__list">
 {chr(10).join(rows)}
       </ul>
+      </div>
       <div class="pf__view" aria-hidden="true">
 {chr(10).join(shots)}
       </div>

@@ -276,28 +276,31 @@ a { color: inherit; }
 .for { max-width: var(--max); margin: 0 auto; padding: clamp(80px, 10vw, 140px) var(--gutter) 0; }
 .for__lede { margin-top: 16px; }
 /* Portfolio (4 Dec): industry rows beside one browser frame that shows a site from the row in focus */
-.pf__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: start; margin-top: clamp(32px, 5vw, 56px); }
+.pf__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.pf { padding-top: clamp(64px, 7vw, 96px); }
+.pf .for__lede { margin: 12px 0 clamp(20px, 2.4vw, 28px); }
 .pf__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .pf__item { border-bottom: 1px solid var(--line); }
 .pf__row {
   position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 20px; row-gap: 4px;
-  padding: clamp(18px, 2.2vw, 26px) 4px; text-decoration: none; color: var(--ink);
+  padding: clamp(10px, 1.1vw, 13px) 4px; text-decoration: none; color: var(--ink);
 }
 .pf__row::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease); }
 .pf__row.is-on::before { transform: scaleX(1); }
 .pf__thumb { display: none; }
-.pf__name { grid-column: 1; font-family: var(--display); font-weight: 600; font-size: clamp(1.45rem, 1.1rem + 1.3vw, 2.3rem); letter-spacing: -.03em; line-height: 1.1; color: var(--ink-soft); transition: color 300ms var(--ease), transform 400ms var(--ease); }
-.pf__line { grid-column: 1; color: var(--ink-soft); }
-.pf__sites { grid-column: 1; color: var(--teal-text); font-size: .92rem; }
-.pf__go { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-soft); font-size: 1.1rem; transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease), transform 300ms var(--ease); }
+.pf__name { grid-column: 1; font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 1rem + 0.8vw, 1.7rem); letter-spacing: -.03em; line-height: 1.1; color: var(--ink-soft); transition: color 300ms var(--ease), transform 400ms var(--ease); }
+.pf__line { grid-column: 1; color: var(--ink-soft); font-size: .95rem; }
+.pf__sites { grid-column: 1; color: var(--teal-text); font-size: .88rem; }
+.pf__go { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-soft); font-size: 1.1rem; transition: background-color 300ms var(--ease), color 300ms var(--ease), border-color 300ms var(--ease), transform 300ms var(--ease); }
 .pf__row.is-on .pf__name { color: var(--ink); transform: translateX(6px); }
 .pf__row.is-on .pf__go { background: var(--teal); border-color: var(--teal); color: #fff; }
 .pf__row:active .pf__go { transform: scale(.94); }
 .pf__row:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 6px; }
-.pf__view { position: sticky; top: 110px; aspect-ratio: 1440 / 940; border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+/* framed, not floating: a solid edge and a tight shadow; it stays put beside the list (4 Dec, Jack) */
+.pf__view { position: relative; aspect-ratio: 1440 / 940; border-radius: 14px; overflow: hidden; background: var(--surface); border: 1px solid rgba(18, 24, 26, 0.16); box-shadow: 0 0 0 6px rgba(18, 24, 26, 0.04), 0 2px 6px rgba(16, 40, 44, 0.08); }
 .pf__shot { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; opacity: 0; transform: scale(1.03); transition: opacity 450ms var(--ease), transform 700ms var(--ease); }
 .pf__shot.is-on { opacity: 1; transform: none; }
-.pf__bar { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; background: #ECEBE7; color: var(--ink-soft); font-size: .78rem; flex: none; }
+.pf__bar { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; background: #ECEBE7; border-bottom: 1px solid rgba(18, 24, 26, 0.1); color: var(--ink-soft); font-size: .78rem; flex: none; }
 .pf__bar i { width: 34px; height: 8px; background: radial-gradient(circle, #D3D1CB 4px, transparent 4.5px) 0 0 / 13px 8px repeat-x; }
 .pf__shot img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; object-position: top; }
 .js .pf__item[data-in]:nth-child(2) { transition-delay: 70ms; }
