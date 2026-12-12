@@ -42,7 +42,7 @@ PAGES = {
         sub="I design, build and look after websites for salons, dog groomers, trades and clubs. You see it working before it goes live, and I handle the changes after.",
         work_title='Sites I&rsquo;ve built, <span class="soft">live today.</span>',
         work_lede="On Guildford Baseball, drag across to see what the club had before.",
-        stages=["gbsc", "hairclub", "phoenix", "mollys", "jmd"],
+        stages=["gbsc", "hairclub", "barn", "mollys", "jmd"],
     ),
     "salons": dict(
         path="/salons/", out="salons/index.html",

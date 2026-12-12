@@ -8,7 +8,7 @@ Vercel.
 `index.html`, `salons/`, `groomers/`, `trades/`, `clubs/` and `creative/` (Alexander) are all built by `py _src/build.py` from
 `_src/layout.html` (shared: bar, hero, How it works, About, FAQ, Book a call) and one showcase per client
 in `_src/stages/`. **Edit those, then rebuild; never hand-edit the generated pages.** The homepage shows
-five featured sites (GBSC, The Hair Club, Phoenix, Mollys' Mops, JMD; JMD added 4 Dec while still "Going live soon") plus the
+five featured sites (GBSC, The Hair Club, Beauty at the Barn, Mollys' Mops, JMD; JMD added 4 Dec while still "Going live soon") plus the
 **Portfolio** section (4 Dec): industry rows beside a browser frame that shows a site from the row hovered or focused,
 stepping through each once on arrival (v2.js section 6). The industry pages reuse it as "Other businesses I work with".
 Clients signed but not live (JMD) show "Going live soon" with no link: swap in the live
