@@ -15,7 +15,7 @@ Clients signed but not live (JMD) show "Going live soon" with no link: swap in t
 link in their stage file at go-live. `_src/` and this README are kept off the live site by `.vercelignore`.
 The scrollcraft working copy (below) is stale since mid-November; this repo is the source.
 
-**Prices (29 Nov, Jack):** the FAQ now shows a "from" price (£250 + £18 a month, twelfth month free when
+**Prices (29 Nov, Jack; monthly raised from £18 on 12 Dec):** the FAQ shows a "from" price (£250 + £20 a month, twelfth month free when
 paid yearly). This replaces the old "no prices on the page" rule.
 
 ## Where it is built
