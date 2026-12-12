@@ -25,7 +25,7 @@ NAMES = {"gbsc": "Guildford Baseball", "phoenix": "Phoenix Lashes", "hairclub": 
 
 # (slug, name, line, sites, screenshot shown in the portfolio preview, address on its browser bar)
 INDUSTRIES = [
-    ("salons", "Salons &amp; beauty", "Hair, lashes, nails, brows and aesthetics.", "Phoenix Lashes, The Hair Club", "barn", "beautyatthebarn.uk · preview"),
+    ("salons", "Salons &amp; beauty", "Hair, lashes, nails, brows and aesthetics.", "Phoenix Lashes, The Hair Club", "barn", "beautyatthebarn.uk"),
     ("groomers", "Dog groomers", "Grooming salons and one-to-one groomers.", "Mollys' Mops", "mollys", "mollysmops.co.uk"),
     ("trades", "Trades &amp; builders", "Builders and local trades.", "JMD Property Solutions", "jmd", "JMD Property Solutions · preview"),
     ("clubs", "Clubs &amp; activities", "Sports clubs, riding schools and classes.", "Guildford Baseball, Littlefield Manor", "littlefield", "horseridingguildford.co.uk"),
