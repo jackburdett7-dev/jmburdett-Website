@@ -1,0 +1,49 @@
+/* Photo wall hero (13 Dec 2026, home only). Words left, client sites on a tilted wall to the right;
+   on phones the wall sits on top and the words underneath. */
+.hero--wall { text-align: left; display: block; padding: 0; }
+.hero__pin { position: relative; width: 100%; overflow: hidden; min-height: 100vh; min-height: 100svh; padding: 0 var(--gutter); }
+@media (min-height: 521px) { .hero__pin { height: 100vh; height: 100svh; } }
+.hero--wall::before { content: none; }
+.hero__pin::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 74% 50%, rgba(127,214,220,.2), rgba(127,214,220,0) 70%); }
+.hero--wall .hero__copy {
+  position: relative; z-index: 2; pointer-events: none;
+  min-height: 100vh; min-height: 100svh; justify-content: center; align-items: flex-start;
+  padding: 90px 0 40px;
+}
+.hero--wall .hero__copy > * { pointer-events: auto; max-width: 46%; }
+.hero--wall .hero__title { font-size: clamp(3rem, 5.5vw, 5.9rem); white-space: nowrap; }
+.hero--wall .hero__title .line { display: block; }
+.hero--wall .hero__sub { margin-inline: 0; max-width: min(42%, 33rem); text-wrap: pretty; }
+.hero--wall .hero__cta { justify-content: flex-start; }
+
+.wall {
+  position: absolute; z-index: 1; top: 0; right: 0; bottom: 0; width: 55%;
+  perspective: 1500px; perspective-origin: 50% 45%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%), linear-gradient(to bottom, transparent 62px, #000 150px, #000 calc(100% - 170px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12%), linear-gradient(to bottom, transparent 62px, #000 150px, #000 calc(100% - 170px), transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.wall__space { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.tile { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform, opacity; }
+/* fade the whole wall, never .wall__space: see-through 3D parents get flattened, so the
+   ring showed small and then jumped to full size when the fade ended */
+.wall { opacity: 0; transition: opacity 450ms ease; }
+.wall.is-ready { opacity: 1; }
+.wall.is-ready .tile { visibility: visible; }
+.tile img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 5%/6.67%; box-shadow: 0 18px 34px -18px rgba(2,18,21,.65); }
+
+@media (max-width: 860px) {
+  .hero__pin { padding: 0; display: flex; flex-direction: column; }
+  .hero__pin::before { background: radial-gradient(90% 34% at 50% 24%, rgba(127,214,220,.2), rgba(127,214,220,0) 70%); }
+  .wall {
+    position: relative; width: 100%; flex: 1 1 0; min-height: 250px; max-height: 60vh; perspective: 900px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 58px, #000 120px, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 58px, #000 120px, #000 84%, transparent 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .hero--wall .hero__copy { min-height: 0; flex: none; margin: 0; padding: 10px var(--gutter) clamp(24px, 5vh, 44px); }
+  .hero--wall .hero__copy > *, .hero--wall .hero__sub { max-width: 100%; }
+  .hero--wall .hero__title { font-size: clamp(2.6rem, 12.6vw, 5rem); }
+  .hero--wall .byline { font-size: .9rem; margin-bottom: 12px; }
+}
+@media (min-width: 1600px) { .wall { width: calc(50% + 40px); } }                       /* keep the wall clear of the headline */

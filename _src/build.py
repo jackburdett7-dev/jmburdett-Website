@@ -103,9 +103,12 @@ PAGES = {
 
 
 HERO = """
-  <!-- 1 · HERO (13 Nov, Jack): type only, the promise, then straight into the work. Home only:
-       the industry pages open straight on the work (29 Nov, Jack). -->
-  <section class="hero" id="top">
+  <!-- 1 · HERO (13 Dec, Jack): client sites turn in a ring, then lay out as a tilted wall beside the
+       promise. Plays once by itself (wall.js). Home only: the industry pages open on the work. -->
+  <section class="hero hero--wall" id="top"><div class="hero__pin">
+    <div class="wall" id="wall" aria-hidden="true"><div class="wall__space">
+{tiles}
+    </div></div>
     <div class="hero__copy">
       <p class="byline"><img src="/assets/jack.jpg" width="40" height="40" alt="">{byline}</p>
       <h1 class="hero__title"><span class="line"><span>{a}</span></span> <span class="line"><span class="accent">{b}</span></span></h1>
@@ -115,8 +118,13 @@ HERO = """
         <a class="btn btn--ghost" href="#work">See the work</a>
       </p>
     </div>
-  </section>
+  </div></section>
 """
+
+# 25 pictures of client sites, 5 by 5, row by row (made in the photo wall test; see README)
+TILES = "\n".join(
+    f'      <div class="tile"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 600w" '
+    f'sizes="(max-width: 860px) 37vw, 20vw" width="600" height="450" alt="" decoding="async"></div>' for i in range(25))
 
 
 def read(*p):
@@ -188,7 +196,9 @@ def build(key, page):
         "TITLE": page["title"], "DESC": page["desc"], "PATH": page["path"],
         "BRAND_HREF": "#top" if home else "/", "BRAND_LABEL": "back to top" if home else "home page",
         "FOR_HREF": "#for",
-        "HERO": HERO.format(byline=page["byline"], a=page["h1"][0], b=page["h1"][1], sub=page["sub"]) if home else "",
+        "HERO": HERO.format(byline=page["byline"], a=page["h1"][0], b=page["h1"][1], sub=page["sub"], tiles=TILES) if home else "",
+        "WALL_CSS": '\n<link rel="stylesheet" href="/wall.css">' if home else "",
+        "WALL_JS": '\n<script src="/wall.js"></script>' if home else "",
         "WORK_CLASS": "work" if home else "work work--top", "WT": "h2" if home else "h1",
         "WORK_TITLE": page["work_title"], "WORK_LEDE": page["work_lede"],
         "WORK_BODY": work_body(page["stages"]),
