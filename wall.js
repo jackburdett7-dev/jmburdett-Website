@@ -1,4 +1,5 @@
-/* Photo wall hero (13 Dec 2026; carousel + scroll since 14 Dec, home only). While the page sits at the
+/* Photo wall hero (13 Dec 2026; carousel + scroll since 14 Dec; centred on laptops since 15 Dec, home only).
+   On laptops the ring turns under the centred words and the wall lays out across the full width. While the page sits at the
    top, client sites turn slowly in a ring. Scrolling peels them off the ring and lays them flat as a
    tilted wall; scrolling back up reverses it and the ring turns again. Nothing is calculated
    once the wall is laid or the scroll stops part way. */
@@ -40,11 +41,23 @@
 
   function plan() {
     var bw = wall.clientWidth, bh = wall.clientHeight, phone = innerWidth <= 860;
-    var w = phone ? Math.max(138, bw * .37) : Math.max(bw * .345, bh * .29), h = w * .75, gap = w * .075;
+    var centre = !phone && hero.classList.contains('hero--centre');
+    var w = phone ? Math.max(138, bw * .37) : centre ? Math.min(bw * .19, bh * .37) : Math.max(bw * .345, bh * .29), h = w * .75, gap = w * .075;
+    // centred: the ring sits in the space under the words; the wall's middle sits a little below the screen's
+    var ringY = 0, wallY = 0, ringX = 0, wallX = 0;
+    if (centre) {
+      var copyEnd = wall.parentNode.querySelector('.hero__copy .hero__cta').getBoundingClientRect().bottom - wall.getBoundingClientRect().top;
+      wall.style.setProperty('--copy-end', copyEnd + 'px');
+      var ringAt = copyEnd + (bh - copyEnd) * .37;               // where the ring's middle sits: clear of the buttons
+      ringY = ringAt - bh / 2; wallY = bh * .12;
+      wallX = -bw * .05;                                        // the laid wall reads a little right of centre without this
+      wall.style.perspectiveOrigin = '50% ' + ringAt + 'px';
+    }
     var tilt = mul(axis(1, 0, 0, phone ? 34 : 36), axis(0, 0, 1, phone ? -13 : -15));   // the wall
     var lean = axis(1, 0, 0, -16);                                                       // the ring, seen a little from above
     // the ring stands in front of the wall, so tiles don't cut through each other on the way
     var near = .74, ringS = (phone ? .66 : .74) * near, R = Math.min(bw * .46 * near - w * ringS / 2, w * .95 * near), front = w * 1.35;
+    if (centre) R = Math.min(R, (bh - (ringY + bh / 2)) * 1.25);
     var order = tiles.map(function (_, i) { return i; }).sort(function (a, b) {           // back row lays down first
       return (Math.floor(a / COLS) * 1.0 + (a % COLS) * .35) - (Math.floor(b / COLS) * 1.0 + (b % COLS) * .35);
     });
@@ -56,12 +69,12 @@
       el.style.marginLeft = -w / 2 + 'px'; el.style.marginTop = -h / 2 + 'px';
       var r = Math.floor(i / COLS), c = i % COLS;
       var flat = [(c - (COLS - 1) / 2) * (w + gap), (r - (ROWS - 1) / 2) * (h + gap), 0];
-      var end = rot(tilt, flat); end[1] += lift;
+      var end = rot(tilt, flat); end[1] += lift + wallY; end[0] += wallX;
       var leave = GATHER + turn[i] * lag;
       function angle(ms) { return turn[i] / N * 360 + spin + 200 * ms / T; }
       function at(ms) {
         var qr = mul(lean, axis(0, 1, 0, angle(ms)));
-        var pr = rot(qr, [R, 0, 0]); pr[1] += lift; pr[2] += front;
+        var pr = rot(qr, [R, 0, 0]); pr[1] += lift + ringY; pr[0] += ringX; pr[2] += front;
         var p = inOut(clamp((ms - leave) / PEEL)), up = Math.sin(Math.PI * p), way = 1;
         if (p) {
           var half = mul(lean, axis(0, 1, 0, angle(leave + PEEL / 2)));
@@ -73,7 +86,11 @@
       return { el: el, at: at };
     });
   }
-  function draw() { list.forEach(function (o) { o.el.style.transform = o.at(T * shown); }); }
+  function draw() {
+    list.forEach(function (o) { o.el.style.transform = o.at(T * shown); });
+    // centred: the wall under the words dims as it lays out, so the ring can turn at full brightness
+    if (hero.classList.contains('hero--centre')) wall.style.setProperty('--dim', (1 - .87 * clamp((shown * T - GATHER) / (T * .35))).toFixed(3));
+  }
 
   function setup() {
     lastW = innerWidth; list = plan();

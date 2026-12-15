@@ -56,6 +56,13 @@ site; any click, key, scroll or touch ends it. Pieces: `_src/intro.html`, `INTRO
 `intro.js`, `intro.css`. The letters are Sora Bold outlines: redo them if the bar logo's font or wording
 changes. Replay it by opening the site in a new tab.
 
+**15 Dec 2026: centred and white** (Jack, after trying teal, charcoal, ink, espresso, light and white in a test).
+On laptops the words sit at the top centre and the ring turns below them; the laid wall fills the whole hero, and
+the part under the words dims as it forms. Phones keep wall on top, words below. The home hero is white with a
+one-colour headline and a teal main button; the work section on the home page opens white too, then fades to each
+client's colour. The bar is dark glass only over a dark room. Rules in the 15 Dec block of `wall.css`; the
+test with the other looks is `Smart Website builder trial/mockups/jmburdett-photo-wall/_centred-test/`.
+
 ## Structure
 ```
 jackburdett-site/

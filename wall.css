@@ -54,3 +54,43 @@
 }
 @media (min-width: 1600px) { .wall { width: calc(50% + 40px); } }                       /* keep the wall clear of the headline */
 @media (max-width: 860px) and (prefers-reduced-motion: no-preference) and (min-height: 521px) { .js .hero--wall { height: 185vh; height: 185svh; } }
+
+/* ---- 15 Dec (Jack): centred on laptops, and white. Words at the top centre, the ring turning below them;
+   scrolling lays the wall out across the full width under the words, which dim as it forms (--dim, set
+   by wall.js). Phones keep the wall on top and the words below. One-colour headline, teal only on the
+   main button, no glow. The work section below starts white too (data-light on .work__head). */
+@media (min-width: 861px) {
+  .hero--centre .hero__pin { padding: 0; }
+  .hero--centre .hero__copy {
+    min-height: 0; justify-content: flex-start; align-items: center; text-align: center;
+    padding: clamp(78px, 10vh, 104px) var(--gutter) 0;
+  }
+  .hero--centre .hero__copy > *, .hero--centre .hero__sub { max-width: 44rem; margin-inline: auto; }
+  .hero--centre .byline { justify-content: center; margin-bottom: 10px; }
+  .hero--centre .hero__sub { margin-top: 12px; }
+  .hero--centre .hero__title { font-size: clamp(2.8rem, 4.6vw, 5.2rem); }
+  .hero--centre .hero__title .line { display: inline-block; }
+  .hero--centre .hero__cta { justify-content: center; margin-top: 18px; }
+  /* the wall fills the whole hero; under the words it is dimmed rather than cut off */
+  .hero--centre .wall {
+    left: 0; right: 0; width: auto; perspective: 1700px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,var(--dim, .13)) 0, rgba(0,0,0,var(--dim, .13)) calc(var(--copy-end, 45%) + 6px), #000 calc(var(--copy-end, 45%) + 110px), #000 calc(100% - 110px), transparent 100%),
+                        linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,var(--dim, .13)) 0, rgba(0,0,0,var(--dim, .13)) calc(var(--copy-end, 45%) + 6px), #000 calc(var(--copy-end, 45%) + 110px), #000 calc(100% - 110px), transparent 100%),
+                linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+}
+
+
+.hero--wall { --hero: #FFFFFF; --hero-ink: #12181A; --hero-soft: rgba(18,24,26,.64); }
+.hero--wall .hero__pin::before { content: none; }
+.hero--wall .hero__title .accent { color: inherit; }
+.hero--wall .btn:not(.btn--ghost) { background: var(--teal); color: #fff; }
+.hero--wall .btn--ghost { background: transparent; color: var(--hero-ink); box-shadow: inset 0 0 0 1.5px rgba(18,24,26,.22); }
+@media (hover: hover) and (pointer: fine) {
+  .hero--wall .btn:not(.btn--ghost):hover { background: var(--teal-text); }
+  .hero--wall .btn--ghost:hover { background: rgba(18,24,26,.05); }
+}
+.hero--wall .byline img { box-shadow: 0 0 0 2px #fff, 0 4px 12px -4px rgba(0,0,0,.2); }
+.hero--wall .tile img { box-shadow: 0 0 0 1px rgba(18,24,26,.07), 0 18px 34px -20px rgba(16,40,44,.45); }

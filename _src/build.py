@@ -103,9 +103,10 @@ PAGES = {
 
 
 HERO = """
-  <!-- 1 · HERO (13 Dec, Jack): client sites turn slowly in a ring beside the promise; scrolling
+  <!-- 1 · HERO (13 Dec, Jack): client sites turn slowly in a ring under the promise (centred on
+       laptops, 15 Dec); scrolling
        lays them out as a tilted wall, scrolling up reverses it (wall.js). Home only: the industry pages open on the work. -->
-  <section class="hero hero--wall" id="top"><div class="hero__pin">
+  <section class="hero hero--wall hero--centre" id="top"><div class="hero__pin">
     <div class="wall" id="wall" aria-hidden="true"><div class="wall__space">
 {tiles}
     </div></div>
@@ -207,6 +208,9 @@ def build(key, page):
         "INTRO_CSS": '\n<link rel="stylesheet" href="/intro.css">' if home else "",
         "INTRO_HEAD": INTRO_HEAD if home else "", "INTRO": read("intro.html") if home else "",
         "INTRO_JS": '<script src="/intro.js"></script>\n' if home else "",
+        # home: the work section opens white like the hero, then fades to each client's colour (15 Dec)
+        "WORK_HEAD": 'data-bg="#FFFFFF" data-accent="#0E7C86" data-ink="#12181A" data-soft="rgba(18,24,26,.64)" data-light' if home
+                     else 'data-bg="#0B3D44" data-accent="#7FD6DC"',
         "WORK_CLASS": "work" if home else "work work--top", "WT": "h2" if home else "h1",
         "WORK_TITLE": page["work_title"], "WORK_LEDE": page["work_lede"],
         "WORK_BODY": work_body(page["stages"]),

@@ -20,8 +20,8 @@
   function onScroll() {
     bar.classList.toggle('is-scrolled', scrollY > 30);
     var r = work.getBoundingClientRect();
-    // dark glass while the teal hero or a dark room sits behind the bar (y ≈ 41)
-    bar.classList.toggle('is-dark', r.bottom > 41 && (r.top >= 41 || !work.classList.contains('is-light')));
+    // dark glass while a dark room sits behind the bar (y ≈ 41); the home hero is white since 15 Dec
+    bar.classList.toggle('is-dark', r.bottom > 41 && r.top < 41 && !work.classList.contains('is-light'));
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
