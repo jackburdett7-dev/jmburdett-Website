@@ -53,8 +53,9 @@ swap their tiles there and copy `tiles/` over. The 3 Dec pen intro was removed a
 cover lifts in 0.7s and the word flies into the bar while the wall starts turning. Once per visit
 (`sessionStorage` key `jmb-intro`), skipped with reduced motion or when arriving from another page of the
 site; any click, key, scroll or touch ends it. Pieces: `_src/intro.html`, `INTRO_HEAD` in `_src/build.py`,
-`intro.js`, `intro.css`. The letters are Sora Bold outlines: redo them if the bar logo's font or wording
-changes. Replay it by opening the site in a new tab.
+`intro.js`, `intro.css`. The letters are Sora Bold outlines, and since 15 Dec the bar logo is drawn from the same
+outlines (`.brand__mark` in `_src/layout.html`), so it never jumps when the web font loads and the pen word lands
+exactly on it. Redo both if the logo's wording changes. Replay it by opening the site in a new tab.
 
 **15 Dec 2026: centred and white** (Jack, after trying teal, charcoal, ink, espresso, light and white in a test).
 On laptops the words sit at the top centre and the ring turns below them; the laid wall fills the whole hero, and

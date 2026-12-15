@@ -90,6 +90,9 @@ a { color: inherit; }
 .bar.is-dark .bar__inner { background: rgba(14,14,15,.55); color: #F6F3EE; box-shadow: 0 1px 0 rgba(255,255,255,.08); }
 .bar.is-dark:not(.is-scrolled) .bar__inner { background: transparent; box-shadow: none; }
 .brand { font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+/* the bar's wordmark is drawn (15 Dec): the letters are Sora Bold outlines, the same ones the pen intro writes,
+   so it never waits for the web font and never jumps when the font arrives */
+.brand__mark { display: block; height: .73em; width: auto; fill: currentColor; overflow: visible; }
 .brand__sys { font-weight: 500; font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; color: var(--teal-text); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; margin-left: 9px; }
 .bar.is-dark .brand__sys { color: inherit; border-color: rgba(255,255,255,.2); }
 .bar__nav { display: flex; gap: 4px; margin-left: auto; }

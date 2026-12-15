@@ -15,7 +15,6 @@
 
   var KEY = 'jmb-intro';
   var VB = { x: -40, y: -40, w: 6322, h: 830 };   // must match the SVG viewBox
-  var CAP = 730;                                    // Sora cap height, font units
   var LETTER = 140, START = 100, HOLD = 140;        // ms
   var WIPE = 700, FLY = 650, EXPO = 'cubic-bezier(.87,0,.13,1)';
 
@@ -92,18 +91,14 @@
 
   // the word flies into the bar, taking on the bar's colour as it goes
   later(function () {
-    if (!brand || !brand.firstChild) return;
-    var range = d.createRange();
-    range.selectNodeContents(brand.firstChild);
-    var r = range.getBoundingClientRect();
-    if (!r.width) return;                      // bar brand hidden: just fade out
-    // Sora's content box is 1260 units (970 up, 290 down), centred in the line;
-    // the caps start 240 units below its top
-    var s = parseFloat(getComputedStyle(brand).fontSize) / 1000;   // px per font unit in the bar
-    var capTop = r.top + (r.height - 1260 * s) / 2 + (970 - CAP) * s;
-    var ratio = s / k;
+    var mark = brand && brand.querySelector('.brand__mark');
+    var r = mark && mark.getBoundingClientRect();
+    if (!r || !r.width) return;                // bar brand hidden: just fade out
+    // the bar's mark is the same outlines (viewBox from 0,0, 6242 units wide), so it lands exactly on it
+    var u = r.width / 6242;                    // px per letter unit in the bar
+    var ratio = u / k;
     var tx = r.left - L - ratio * -VB.x * k;
-    var ty = capTop - T - ratio * -VB.y * k;
+    var ty = r.top - T - ratio * -VB.y * k;
     svg.style.transition = 'transform ' + FLY + 'ms ' + EXPO + ', color 140ms linear 350ms';   // late, or it goes white on the cream
     svg.style.color = getComputedStyle(brand).color;
     svg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + ratio + ')';
