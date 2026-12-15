@@ -40,14 +40,21 @@ sideways as the page scrolls (the one pinned act, span 3.4).
 Plus a short one-time fade as a section arrives (engine `data-sc-in`).
 
 **13 Dec 2026: photo wall hero and glass mouse** (Jack asked for both, after premotio.com). Home only:
-25 pictures of client sites turn in a ring, then lay out as a tilted wall beside the headline. It plays
-once by itself in about 3 seconds and can't be replayed or reversed (`wall.js`, `wall.css`, pictures in
-`assets/wall/`). Every built page has the glass mouse (`warp.js`, `warp.css`): a soft lens bends the page
+25 pictures of client sites turn slowly in a ring beside the headline while the page sits at the top; about
+one screen of scrolling lays them out as a tilted wall, and scrolling up reverses it (14 Dec, Jack; it first
+played once by itself). `wall.js`, `wall.css`, pictures in `assets/wall/`. Every built page has the glass mouse (`warp.js`, `warp.css`): a soft lens bends the page
 under a moving mouse, and buttons and cards lean slightly. The bending needs Chrome or Edge; other
 browsers get the leaning only; touch screens and reduced motion get neither. This replaces the 22 Sep
 "no cursor animation" and 15 Oct "type only" rules. The pictures are made by `build.py` in
 `Smart Website builder trial/mockups/jmburdett-photo-wall/` (WALL is the order): when a client leaves,
 swap their tiles there and copy `tiles/` over. The 3 Dec pen intro was removed at the same time.
+
+**14 Dec 2026: pen intro back, shorter, homepage only** (Jack). The pen writes JMBURDETT in about 1.5s, the
+cover lifts in 0.7s and the word flies into the bar while the wall starts turning. Once per visit
+(`sessionStorage` key `jmb-intro`), skipped with reduced motion or when arriving from another page of the
+site; any click, key, scroll or touch ends it. Pieces: `_src/intro.html`, `INTRO_HEAD` in `_src/build.py`,
+`intro.js`, `intro.css`. The letters are Sora Bold outlines: redo them if the bar logo's font or wording
+changes. Replay it by opening the site in a new tab.
 
 ## Structure
 ```

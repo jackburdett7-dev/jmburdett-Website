@@ -3,6 +3,12 @@
 .hero--wall { text-align: left; display: block; padding: 0; }
 .hero__pin { position: relative; width: 100%; overflow: hidden; min-height: 100vh; min-height: 100svh; padding: 0 var(--gutter); }
 @media (min-height: 521px) { .hero__pin { height: 100vh; height: 100svh; } }
+/* the section is taller than the screen: its screen stays put while that extra height scrolls by,
+   and that scroll lays the wall out (wall.js) */
+@media (prefers-reduced-motion: no-preference) and (min-height: 521px) {
+  .js .hero--wall { height: 200vh; height: 200svh; }
+  .js .hero__pin { position: sticky; top: 0; }
+}
 .hero--wall::before { content: none; }
 .hero__pin::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 60% at 74% 50%, rgba(127,214,220,.2), rgba(127,214,220,0) 70%); }
 .hero--wall .hero__copy {
@@ -47,3 +53,4 @@
   .hero--wall .byline { font-size: .9rem; margin-bottom: 12px; }
 }
 @media (min-width: 1600px) { .wall { width: calc(50% + 40px); } }                       /* keep the wall clear of the headline */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) and (min-height: 521px) { .js .hero--wall { height: 185vh; height: 185svh; } }

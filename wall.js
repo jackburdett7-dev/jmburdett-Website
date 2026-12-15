@@ -1,15 +1,18 @@
-/* Photo wall hero (13 Dec 2026, home only). Client sites stand in a turning ring, peel off and lay flat
-   as a tilted wall. Plays once by itself (about 2.9s), then stays still. Each tile's path
-   is worked out up front and handed to the browser, so nothing is calculated while it plays. */
+/* Photo wall hero (13 Dec 2026; carousel + scroll since 14 Dec, home only). While the page sits at the
+   top, client sites turn slowly in a ring. Scrolling peels them off the ring and lays them flat as a
+   tilted wall; scrolling back up reverses it and the ring turns again. Nothing is calculated
+   once the wall is laid or the scroll stops part way. */
 (function () {
   'use strict';
   var wall = document.getElementById('wall');
   if (!wall) return;
   var tiles = Array.prototype.slice.call(wall.querySelectorAll('.tile'));
-  var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement, hero = wall.closest('.hero--wall'), pin = wall.parentNode;
   var COLS = 5, ROWS = 5, N = tiles.length, RAD = Math.PI / 180;
-  var T = 2900, FRAMES = innerWidth <= 860 ? 44 : 66, GATHER = 480, PEEL = 1150;
-  var running = [], lastW = 0;
+  var T = 2650, GATHER = 330, PEEL = 1150;       // the scroll is a playhead from 0 to T; the first tile leaves at GATHER
+  var DONE = .9;                                 // the wall is finished at 90% of the hold, then rests a moment
+  var IDLE = 18, KICK = 70;                      // degrees a second: carousel speed, and the extra it arrives with
+  var list = null, lastW = 0, room = 0, shown = 0, spin = 0, since = 0, raf = 0, last = 0;
 
   // quaternions [x, y, z, w]
   function axis(x, y, z, deg) { var h = deg * RAD / 2, s = Math.sin(h); return [x * s, y * s, z * s, Math.cos(h)]; }
@@ -18,8 +21,9 @@
             a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3], a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
   }
   function rot(q, v) { var r = mul(mul(q, [v[0], v[1], v[2], 0]), [-q[0], -q[1], -q[2], q[3]]); return [r[0], r[1], r[2]]; }
-  function slerp(a, b, t) {
-    var d = a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3], s = d < 0 ? -1 : 1; d = Math.min(1, Math.abs(d));
+  // s is the way round (1 or -1), chosen once per tile so it can't change its mind half way
+  function slerp(a, b, t, s) {
+    var d = Math.max(-1, Math.min(1, (a[0]*b[0]+a[1]*b[1]+a[2]*b[2]+a[3]*b[3]) * s));
     var o = Math.acos(d), k = Math.sin(o), m = k < 1e-4 ? 1 - t : Math.sin((1 - t) * o) / k, n = (k < 1e-4 ? t : Math.sin(t * o) / k) * s;
     return [a[0]*m+b[0]*n, a[1]*m+b[1]*n, a[2]*m+b[2]*n, a[3]*m+b[3]*n];
   }
@@ -53,34 +57,53 @@
       var r = Math.floor(i / COLS), c = i % COLS;
       var flat = [(c - (COLS - 1) / 2) * (w + gap), (r - (ROWS - 1) / 2) * (h + gap), 0];
       var end = rot(tilt, flat); end[1] += lift;
+      var leave = GATHER + turn[i] * lag;
+      function angle(ms) { return turn[i] / N * 360 + spin + 200 * ms / T; }
       function at(ms) {
-        var a = turn[i] / N * 360 + 210 * (1 - Math.pow(1 - ms / T, 1.6));
-        var qr = mul(lean, axis(0, 1, 0, a));
+        var qr = mul(lean, axis(0, 1, 0, angle(ms)));
         var pr = rot(qr, [R, 0, 0]); pr[1] += lift; pr[2] += front;
-        var p = inOut(clamp((ms - GATHER - turn[i] * lag) / PEEL)), up = Math.sin(Math.PI * p);
-        return { transform: matrix([pr[0] + (end[0]-pr[0])*p, pr[1] + (end[1]-pr[1])*p - up * h * .25, pr[2] + (end[2]-pr[2])*p + up * w * .5],
-                            slerp(qr, tilt, p), ringS * (1 - p) + p) };
+        var p = inOut(clamp((ms - leave) / PEEL)), up = Math.sin(Math.PI * p), way = 1;
+        if (p) {
+          var half = mul(lean, axis(0, 1, 0, angle(leave + PEEL / 2)));
+          way = half[0]*tilt[0] + half[1]*tilt[1] + half[2]*tilt[2] + half[3]*tilt[3] < 0 ? -1 : 1;
+        }
+        return matrix([pr[0] + (end[0]-pr[0])*p, pr[1] + (end[1]-pr[1])*p - up * h * .25, pr[2] + (end[2]-pr[2])*p + up * w * .5],
+                      slerp(qr, tilt, p, way), ringS * (1 - p) + p);
       }
-      return { el: el, at: at, end: matrix(end, tilt, 1) };
+      return { el: el, at: at };
     });
   }
-  function rest(list) { list.forEach(function (o) { o.el.style.transform = o.end; }); }
-  function stop() { running.forEach(function (a) { a.cancel(); }); running = []; }
+  function draw() { list.forEach(function (o) { o.el.style.transform = o.at(T * shown); }); }
 
-  function play() {
-    stop(); lastW = innerWidth;
-    var list = plan(); rest(list); wall.classList.add('is-ready');
-    if (REDUCE || !tiles[0].animate) return;
-    running = list.map(function (o) {
-      var k = []; for (var f = 0; f <= FRAMES; f++) k.push(o.at(T * f / FRAMES));
-      return o.el.animate(k, { duration: T, easing: 'linear', fill: 'backwards' });
-    });
+  function setup() {
+    lastW = innerWidth; list = plan();
+    room = hero.offsetHeight - pin.offsetHeight;             // the scroll the hero holds for
+    if (room < 40) { room = 0; shown = 1; } else shown = want();   // reduced motion or a very short screen: just the wall
+    draw(); wall.classList.add('is-ready'); wake();
   }
+  function want() { return clamp(-hero.getBoundingClientRect().top / (room * DONE)); }
+  function tick(now) {
+    raf = 0;
+    var dt = last ? Math.min(100, now - last) : 16; last = now;
+    // follow the scroll; a mouse wheel jumps in steps, so glide the last bit of each step
+    var to = want(), next = shown + (to - shown) * (1 - Math.exp(-dt / 65));
+    if (Math.abs(to - next) < .0008) next = to;
+    var gliding = next !== to, moved = next !== shown; shown = next;
+    // the carousel slows to a stop just before the first tile leaves the ring
+    var free = 1 - clamp(shown * T / GATHER);
+    if (free) { since += dt; spin = (spin + (IDLE + KICK * Math.exp(-since / 600)) * free * dt / 1000) % 720; }
+    if (free || moved) draw();
+    if (free || gliding) raf = requestAnimationFrame(tick); else last = 0;
+  }
+  function wake() { if (!raf && list && room && !root.classList.contains('intro-on')) raf = requestAnimationFrame(tick); }
+  addEventListener('scroll', wake, { passive: true });
+  // the ring holds still under the opening intro and starts turning as the cover lifts
+  new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['class'] });
   // phones change height as the address bar hides: only a real width change counts
-  addEventListener('resize', function () { if (wall.classList.contains('is-ready') && innerWidth !== lastW) { stop(); rest(plan()); lastW = innerWidth; } });
+  addEventListener('resize', function () { if (list && innerWidth !== lastW) setup(); });
 
-  // wait for the pictures (1.5s at most), then play
+  // wait for the pictures (1.5s at most)
   var pics = Promise.all(tiles.map(function (t) { var im = t.firstElementChild; return im.decode ? im.decode().catch(function () {}) : 0; }));
   var cap = new Promise(function (r) { setTimeout(r, 1500); });
-  Promise.race([pics, cap]).then(play);
+  Promise.race([pics, cap]).then(setup);
 })();

@@ -103,8 +103,8 @@ PAGES = {
 
 
 HERO = """
-  <!-- 1 · HERO (13 Dec, Jack): client sites turn in a ring, then lay out as a tilted wall beside the
-       promise. Plays once by itself (wall.js). Home only: the industry pages open on the work. -->
+  <!-- 1 · HERO (13 Dec, Jack): client sites turn slowly in a ring beside the promise; scrolling
+       lays them out as a tilted wall, scrolling up reverses it (wall.js). Home only: the industry pages open on the work. -->
   <section class="hero hero--wall" id="top"><div class="hero__pin">
     <div class="wall" id="wall" aria-hidden="true"><div class="wall__space">
 {tiles}
@@ -125,6 +125,11 @@ HERO = """
 TILES = "\n".join(
     f'      <div class="tile"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 600w" '
     f'sizes="(max-width: 860px) 37vw, 20vw" width="600" height="450" alt="" decoding="async"></div>' for i in range(25))
+
+# Opening intro, home only: once a visit, never with reduced motion or when coming from another page
+# of this site. If intro.js hasn't started within 4s the cover goes by itself.
+INTRO_HEAD = """
+<script>(function(h){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('jmb-intro')||document.referrer.indexOf(location.origin+'/')===0)return;h.classList.add('intro-on','intro-hold');window.__introCap=setTimeout(function(){h.classList.remove('intro-on','intro-hold')},4000)}catch(e){}})(document.documentElement);</script>"""
 
 
 def read(*p):
@@ -199,6 +204,9 @@ def build(key, page):
         "HERO": HERO.format(byline=page["byline"], a=page["h1"][0], b=page["h1"][1], sub=page["sub"], tiles=TILES) if home else "",
         "WALL_CSS": '\n<link rel="stylesheet" href="/wall.css">' if home else "",
         "WALL_JS": '\n<script src="/wall.js"></script>' if home else "",
+        "INTRO_CSS": '\n<link rel="stylesheet" href="/intro.css">' if home else "",
+        "INTRO_HEAD": INTRO_HEAD if home else "", "INTRO": read("intro.html") if home else "",
+        "INTRO_JS": '<script src="/intro.js"></script>\n' if home else "",
         "WORK_CLASS": "work" if home else "work work--top", "WT": "h2" if home else "h1",
         "WORK_TITLE": page["work_title"], "WORK_LEDE": page["work_lede"],
         "WORK_BODY": work_body(page["stages"]),
