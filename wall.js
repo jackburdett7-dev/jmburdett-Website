@@ -1,5 +1,5 @@
-/* Photo wall hero (13 Dec 2026; carousel + scroll since 14 Dec; centred on laptops since 15 Dec, home only).
-   On laptops the ring turns under the centred words and the wall lays out across the full width. While the page sits at the
+/* Photo wall hero (13 Dec 2026; carousel + scroll since 14 Dec; centred since 15 Dec, home only).
+   The ring turns under the centred words and the wall lays out across the full width. While the page sits at the
    top, client sites turn slowly in a ring. Scrolling peels them off the ring and lays them flat as a
    tilted wall; scrolling back up reverses it and the ring turns again. Nothing is calculated
    once the wall is laid or the scroll stops part way. */
@@ -41,7 +41,7 @@
 
   function plan() {
     var bw = wall.clientWidth, bh = wall.clientHeight, phone = innerWidth <= 860;
-    var centre = !phone && hero.classList.contains('hero--centre');
+    var centre = hero.classList.contains('hero--centre');      // laptops since 15 Dec, phones too since 16 Dec
     var w = phone ? Math.max(138, bw * .37) : centre ? Math.min(bw * .19, bh * .37) : Math.max(bw * .345, bh * .29), h = w * .75, gap = w * .075;
     // centred: the ring sits in the space under the words; the wall's middle sits a little below the screen's
     var ringY = 0, wallY = 0, ringX = 0, wallX = 0;
@@ -63,7 +63,7 @@
     });
     var turn = []; order.forEach(function (i, k) { turn[i] = k; });
     var lag = (T - GATHER - PEEL) / (N - 1);
-    var lift = phone ? h * .08 : 0;
+    var lift = phone && !centre ? h * .08 : 0;
     return tiles.map(function (el, i) {
       el.style.width = w + 'px'; el.style.height = h + 'px';
       el.style.marginLeft = -w / 2 + 'px'; el.style.marginTop = -h / 2 + 'px';

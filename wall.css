@@ -57,7 +57,7 @@
 
 /* ---- 15 Dec (Jack): centred on laptops, and white. Words at the top centre, the ring turning below them;
    scrolling lays the wall out across the full width under the words, which dim as it forms (--dim, set
-   by wall.js). Phones keep the wall on top and the words below. One-colour headline, teal only on the
+   by wall.js). Phones the same since 16 Dec (Jack: words first, then the ring, and the wall fills the screen). One-colour headline, teal only on the
    main button, no glow. The work section below starts white too (data-light on .work__head). */
 @media (min-width: 861px) {
   .hero--centre .hero__pin { padding: 0; }
@@ -81,7 +81,21 @@
     -webkit-mask-composite: source-in; mask-composite: intersect;
   }
 }
-
+/* phones (16 Dec): words at the top, the ring below, the laid wall fills the whole screen */
+@media (max-width: 860px) {
+  .hero--centre .wall {
+    position: absolute; inset: 0; width: auto; min-height: 0; max-height: none; flex: none; perspective: 900px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,var(--dim, .13)) 0, rgba(0,0,0,var(--dim, .13)) calc(var(--copy-end, 50%) + 4px), #000 calc(var(--copy-end, 50%) + 70px), #000 calc(100% - 70px), transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,var(--dim, .13)) 0, rgba(0,0,0,var(--dim, .13)) calc(var(--copy-end, 50%) + 4px), #000 calc(var(--copy-end, 50%) + 70px), #000 calc(100% - 70px), transparent 100%);
+    -webkit-mask-composite: source-over; mask-composite: add;
+  }
+  .hero--centre .hero__copy { text-align: center; align-items: center; justify-content: flex-start; padding: 80px var(--gutter) 0; }
+  .hero--centre .byline { justify-content: center; margin-bottom: 8px; gap: 8px; font-size: clamp(.74rem, 3.4vw, .9rem); white-space: nowrap; }
+  .hero--centre .byline img { width: 30px; height: 30px; }
+  .hero--centre .hero__title { font-size: clamp(2.3rem, 10.8vw, 3.8rem); }
+  .hero--centre .hero__sub { margin: 10px auto 0; max-width: 34ch; font-size: 1rem; }
+  .hero--centre .hero__cta { justify-content: center; margin-top: 16px; }
+}
 
 .hero--wall { --hero: #FFFFFF; --hero-ink: #12181A; --hero-soft: rgba(18,24,26,.64); }
 .hero--wall .hero__pin::before { content: none; }
