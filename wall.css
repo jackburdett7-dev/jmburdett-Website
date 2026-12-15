@@ -30,7 +30,7 @@
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
 .wall__space { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
-.tile { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform, opacity; }
+.tile { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; }   /* not opacity: that flattens the tile and its card back (16 Dec) */
 /* fade the whole wall, never .wall__space: see-through 3D parents get flattened, so the
    ring showed small and then jumped to full size when the fade ended */
 .wall { opacity: 0; transition: opacity 450ms ease; }
@@ -108,3 +108,15 @@
 }
 .hero--wall .byline img { box-shadow: 0 0 0 2px #fff, 0 4px 12px -4px rgba(0,0,0,.2); }
 .hero--wall .tile img { box-shadow: 0 0 0 1px rgba(18,24,26,.07), 0 18px 34px -20px rgba(16,40,44,.45); }
+
+/* the backs of the pictures (16 Dec): the same picture again, the right way round, so a picture turned away
+   never shows its screenshot mirrored and the ring stays full. The tile keeps its 3D so its two faces are
+   judged separately (and so will-change must not name opacity: that flattens it). Never fade .tile. */
+.tile { transform-style: preserve-3d; }
+.tile img { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.tile::after {
+  content: ""; position: absolute; inset: 0; border-radius: 5%/6.67%;
+  background: #ECEFEE var(--back) center / cover no-repeat;
+  box-shadow: 0 0 0 1px rgba(18,24,26,.07), 0 18px 34px -20px rgba(16,40,44,.45);
+  transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}

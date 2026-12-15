@@ -124,7 +124,7 @@ HERO = """
 
 # 25 pictures of client sites, 5 by 5, row by row (made in the photo wall test; see README)
 TILES = "\n".join(
-    f'      <div class="tile"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 600w" '
+    f'      <div class="tile" style="--back:url(/assets/wall/{i:02d}-s.webp)"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 600w" '
     f'sizes="(max-width: 860px) 37vw, 20vw" width="600" height="450" alt="" decoding="async"></div>' for i in range(25))
 
 # Opening intro, home only: once a visit, never with reduced motion or when coming from another page
