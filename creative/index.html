@@ -268,5 +268,11 @@
 
 <script src="/v2.js"></script>
 <script src="/warp.js"></script>
+<script>
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+// Counts taps on Book a call and email links (Vercel Web Analytics, no cookies).
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,n=/cal\.com/.test(h)?'Book a call':/^mailto:/.test(h)?'Email':null;if(n)va('event',{name:n,data:{page:location.pathname}});},true);
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
