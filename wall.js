@@ -12,7 +12,8 @@
   var COLS = 5, ROWS = 5, N = tiles.length, RAD = Math.PI / 180;
   var T = 2650, GATHER = 330, PEEL = 1150;       // the scroll is a playhead from 0 to T; the first tile leaves at GATHER
   var DONE = .9;                                 // the wall is finished at 90% of the hold, then rests a moment
-  var IDLE = 18, KICK = 70;                      // degrees a second: carousel speed, and the extra it arrives with
+  var IDLE = 9, KICK = 40;                       // degrees a second: carousel speed (halved 29 Dec, Jack), and the extra it arrives with
+  var HOLD = .08, held = 1, over = false;        // with the mouse on a picture the ring eases almost to a stop, so it can pop out
   var list = null, lastW = 0, room = 0, shown = 0, spin = 0, since = 0, raf = 0, last = 0;
 
   // quaternions [x, y, z, w]
@@ -87,10 +88,11 @@
         var pos = [pr[0] + (end[0]-pr[0])*p, pr[1] + (end[1]-pr[1])*p - up * h * .25, pr[2] + (end[2]-pr[2])*p + up * w * .5];
         var q = slerp(qr, tilt, p, way), x = q[0], y = q[1], z = q[2], qw = q[3];
         // the tile's face points along its own z: towards the eye shows the picture, away shows the back
+        last = [pos, q, ringS * (1 - p) + p, w, h]; ring = !p;
         back = 2*(x*z+y*qw) * (eye[0]-pos[0]) + 2*(y*z-x*qw) * (eye[1]-pos[1]) + (1-2*(x*x+y*y)) * (eye[2]-pos[2]) < 0;
         return matrix(pos, q, ringS * (1 - p) + p);
       }
-      var back = false, o = { el: el, at: function (ms) { var m = at(ms); o.back = back; return m; }, back: false, shown: null };
+      var back = false, last = null, ring = true, o = { el: el, eye: eye, at: function (ms) { var m = at(ms); o.back = back; o.last = last; o.ring = ring; return m; }, back: false, shown: null, ring: true, inRing: null };
       return o;
     });
   }
@@ -98,6 +100,7 @@
     list.forEach(function (o) {
       o.el.style.transform = o.at(T * shown);
       if (o.back !== o.shown) { o.shown = o.back; o.el.classList.toggle('is-back', o.back); }
+      if (o.ring !== o.inRing) { o.inRing = o.ring; o.el.classList.toggle('in-ring', o.ring); }   // only the ring pops (29 Dec, Jack)
     });
     // centred: the wall under the words dims as it lays out, so the ring can turn at full brightness
     if (hero.classList.contains('hero--centre')) wall.style.setProperty('--dim', (1 - .87 * clamp((shown * T - GATHER) / (T * .35))).toFixed(3));
@@ -119,12 +122,40 @@
     var gliding = next !== to, moved = next !== shown; shown = next;
     // the carousel slows to a stop just before the first tile leaves the ring
     var free = 1 - clamp(shown * T / GATHER);
-    if (free) { since += dt; spin = (spin + (IDLE + KICK * Math.exp(-since / 600)) * free * dt / 1000) % 720; }
+    held += ((over ? HOLD : 1) - held) * (1 - Math.exp(-dt / (over ? 220 : 600)));
+    if (free) { since += dt; spin = (spin + (IDLE + KICK * Math.exp(-since / 600)) * free * held * dt / 1000) % 720; }
     if (free || moved) draw();
     if (free || gliding) raf = requestAnimationFrame(tick); else last = 0;
   }
   function wake() { if (!raf && list && room && !root.classList.contains('intro-on')) raf = requestAnimationFrame(tick); }
   addEventListener('scroll', wake, { passive: true });
+  // the picture under the mouse pops out and turns most of the way to face you (29 Dec, Jack): the turn is
+  // worked out here, in the tile's own space, because every tile sits at its own angle. CSS reads --pa (axis)
+  // and --pd (angle); the face pointing at you is the picture's front or, turned away, its card back.
+  // Safari keeps the plain pop (straight up and out, CSS fallbacks): the WebKit test build drew the turned
+  // picture in the wrong place, and real Safari is unchecked (29 Dec)
+  var hot = null, TURN = .9, SAFARI = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  function face(o) {
+    if (!o.last || SAFARI || !o.ring) return;
+    var pos = o.last[0], q = o.last[1], e = o.eye;
+    var d = [e[0] - pos[0], e[1] - pos[1], e[2] - pos[2]], n = Math.hypot(d[0], d[1], d[2]);
+    var l = rot([-q[0], -q[1], -q[2], q[3]], [d[0] / n, d[1] / n, d[2] / n]);     // towards the eye, as the tile sees it
+    var f = o.back ? -1 : 1, ax = [-f * l[1], f * l[0], 0], k = Math.hypot(ax[0], ax[1]);   // (0,0,f) x l
+    var deg = k < 1e-4 ? 0 : Math.acos(Math.max(-1, Math.min(1, f * l[2]))) / RAD * TURN;
+    o.el.style.setProperty('--pa', k < 1e-4 ? '0, 1, 0' : (ax[0] / k).toFixed(4) + ', ' + (ax[1] / k).toFixed(4) + ', 0');
+    o.el.style.setProperty('--pd', deg.toFixed(2) + 'deg');
+    // and it comes out straight towards you, far enough to clear every tile in front of it (in the ring the
+    // tile's own face points sideways, so pushing along it ran it into its neighbours)
+    var front = -1e9; list.forEach(function (t) { if (t.last) front = Math.max(front, t.last[0][2] + t.last[3] * t.last[2] * .5); });
+    var dz = Math.max(.25, d[2] / n), go = Math.max(110 * o.last[2], (front - pos[2] + o.last[3] * o.last[2] * .9) / dz + 80) / o.last[2];
+    o.el.style.setProperty('--pt', (l[0] * go).toFixed(1) + 'px, ' + (l[1] * go - o.last[4] * .3).toFixed(1) + 'px, ' + (l[2] * go).toFixed(1) + 'px');
+  }
+  function find(el) { for (var i = 0; list && i < list.length; i++) if (list[i].el === el) return list[i]; return null; }
+  wall.addEventListener('pointerover', function (e) {
+    var t = e.pointerType === 'mouse' && e.target.closest('.tile'); over = !!t;
+    hot = t ? find(t) : null; if (hot) face(hot);
+  });
+  wall.addEventListener('pointerleave', function () { over = false; hot = null; });
   // the ring holds still under the opening intro and starts turning as the cover lifts
   new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['class'] });
   // phones change height as the address bar hides: only a real width change counts

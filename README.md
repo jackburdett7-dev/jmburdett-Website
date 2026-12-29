@@ -48,7 +48,13 @@ browsers get the leaning only; touch screens and reduced motion get neither. Thi
 "no cursor animation" and 15 Oct "type only" rules. The pictures are made by `build.py` in
 `Smart Website builder trial/mockups/jmburdett-photo-wall/` (WALL is the order): when a client leaves,
 swap their tiles there and copy `tiles/` over. Since 29 Dec each tile is a link: on hover it lifts out of the wall and a click opens
-that live site in a new tab, so a swapped tile also needs its URL changed in `WALL_SITES` (`_src/build.py`). The 3 Dec pen intro was removed at the same time.
+that live site in a new tab, so a swapped tile also needs its URL changed in `WALL_SITES` (`_src/build.py`).
+Later on 29 Dec (Jack): only the turning ring pops. The picture under the mouse comes out towards you like a CD
+from its case and turns most of the way round to face you (wall.js works out the turn; Safari gets a plain
+pop, since the WebKit test build drew the turn wrongly). The ring turns at half speed and nearly stops under
+the mouse. Laid out as the wall, pictures only lift a touch. Tiles 00, 23 and 24 were swapped for clearer
+shots (Alexander's light "Cinematographer" page, Hair Club's team, Molly's prices). The photo wall `build.py`
+still makes `tiles/` but then stops at its old step that rewrote the homepage; copy the tiles over by hand. The 3 Dec pen intro was removed at the same time.
 
 **14 Dec 2026: pen intro back, shorter, homepage only** (Jack). The pen writes JMBURDETT in about 1.5s, the
 cover lifts in 0.7s and the word flies into the bar while the wall starts turning. Once per visit

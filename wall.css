@@ -121,18 +121,24 @@
   transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
 
-/* 29 Dec (Jack): each picture is a link to its live site. On hover it lifts out of the wall towards you
-   (along the tile's own face, so it works in the ring and the laid wall alike) and a click opens the site.
+/* 29 Dec (Jack): each picture is a link to its live site. Only the turning ring pops: the picture under the mouse
+   comes out towards you like a CD from its case, turning most of the way round so you can see it (wall.js works
+   out the turn and the push, as --pa/--pd/--pt, and eases the ring almost to a stop meanwhile; Safari gets the
+   plain pop from the fallbacks). Laid out as the wall, the pictures already face you: they only lift a touch.
    transform is the picture's own: warp.js swells it with translate/scale, which add on top. */
 .tile { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.tile img { transition: transform 320ms cubic-bezier(.22,1,.36,1), box-shadow 320ms cubic-bezier(.22,1,.36,1); }
+.tile img { will-change: transform; }   /* its own layer, so the popped picture is drawn in front of the ring */
+.tile img, .tile::after { transition: transform 260ms cubic-bezier(.22,1,.36,1), box-shadow 260ms cubic-bezier(.22,1,.36,1); }
 @media (hover: hover) and (pointer: fine) {
-  .hero--wall .tile:hover img {
-    transform: translateZ(70px) scale(1.06);
-    box-shadow: 0 0 0 1px rgba(18,24,26,.08), 0 34px 60px -24px rgba(16,40,44,.55);
+  .hero--wall .tile.in-ring:hover img, .hero--wall .tile.in-ring.is-back:hover::after {
+    transition-duration: 560ms; transition-timing-function: cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 0 0 1px rgba(18,24,26,.08), 0 50px 90px -28px rgba(16,40,44,.62);
   }
+  .hero--wall .tile.in-ring:hover img { transform: translate3d(var(--pt, 0px, -36%, 130px)) rotate3d(var(--pa, 0, 1, 0), var(--pd, 0deg)) scale(1.24); }
+  .hero--wall .tile.in-ring.is-back:hover::after { transform: translate3d(var(--pt, 0px, -36%, -130px)) rotate3d(var(--pa, 0, 1, 0), var(--pd, 0deg)) rotateY(180deg) scale(1.24); }
+  .hero--wall .tile:not(.in-ring):hover img { transform: translate3d(0, -3%, 14px); box-shadow: 0 0 0 1px rgba(18,24,26,.08), 0 26px 44px -22px rgba(16,40,44,.5); }
 }
-@media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tile img, .tile::after { transition: none; } }
 
 /* 29 Dec: Safari ignores backface-visibility on the card back and drew it, mirrored, over every picture.
    wall.js now says which way each tile faces (.is-back), so only one face is ever drawn. */
