@@ -122,10 +122,19 @@ HERO = """
   </div></section>
 """
 
-# 25 pictures of client sites, 5 by 5, row by row (made in the photo wall test; see README)
+# 25 pictures of client sites, 5 by 5, row by row (made in the photo wall test; see README).
+# 29 Dec (Jack): each one lifts out of the wall on hover and opens its live site. WALL_SITES follows
+# WALL in the photo wall build.py: swap both together when a tile changes.
+_GBSC, _BARN, _JMD, _LF, _HC = "https://guildfordbaseball.uk/", "https://beautyatthebarn.uk/", "https://jmdpropertysolutions.co.uk/", "https://horseridingguildford.co.uk/", "https://thehairclub.info/"
+_PHX, _MM, _AL = "https://phoenixlashes.co.uk/", "https://mollysmops.co.uk/", "https://alexandermlucas.com/"
+WALL_SITES = [_AL, _PHX, _GBSC, _BARN, _JMD,
+              _LF, _GBSC, _HC, _MM, _PHX,
+              _GBSC, _BARN, _LF, _PHX, _JMD,
+              _MM, _JMD, _HC, _GBSC, _BARN,
+              _HC, _LF, _MM, _AL, _GBSC]
 TILES = "\n".join(
-    f'      <div class="tile" style="--back:url(/assets/wall/{i:02d}-s.webp)"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 600w" '
-    f'sizes="(max-width: 860px) 37vw, 20vw" width="600" height="450" alt="" decoding="async"></div>' for i in range(25))
+    f'      <a class="tile" href="{WALL_SITES[i]}" target="_blank" rel="noopener" tabindex="-1" style="--back:url(/assets/wall/{i:02d}-s.webp)"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 600w" '
+    f'sizes="(max-width: 860px) 37vw, 20vw" width="600" height="450" alt="" decoding="async"></a>' for i in range(25))
 
 # Opening intro, home only: once a visit, never with reduced motion or when coming from another page
 # of this site. If intro.js hasn't started within 4s the cover goes by itself.

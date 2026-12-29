@@ -120,3 +120,16 @@
   box-shadow: 0 0 0 1px rgba(18,24,26,.07), 0 18px 34px -20px rgba(16,40,44,.45);
   transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
+
+/* 29 Dec (Jack): each picture is a link to its live site. On hover it lifts out of the wall towards you
+   (along the tile's own face, so it works in the ring and the laid wall alike) and a click opens the site.
+   transform is the picture's own: warp.js swells it with translate/scale, which add on top. */
+.tile { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.tile img { transition: transform 320ms cubic-bezier(.22,1,.36,1), box-shadow 320ms cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) and (pointer: fine) {
+  .hero--wall .tile:hover img {
+    transform: translateZ(70px) scale(1.06);
+    box-shadow: 0 0 0 1px rgba(18,24,26,.08), 0 34px 60px -24px rgba(16,40,44,.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }

@@ -47,7 +47,8 @@ under a moving mouse, and buttons and cards lean slightly. The bending needs Chr
 browsers get the leaning only; touch screens and reduced motion get neither. This replaces the 22 Sep
 "no cursor animation" and 15 Oct "type only" rules. The pictures are made by `build.py` in
 `Smart Website builder trial/mockups/jmburdett-photo-wall/` (WALL is the order): when a client leaves,
-swap their tiles there and copy `tiles/` over. The 3 Dec pen intro was removed at the same time.
+swap their tiles there and copy `tiles/` over. Since 29 Dec each tile is a link: on hover it lifts out of the wall and a click opens
+that live site in a new tab, so a swapped tile also needs its URL changed in `WALL_SITES` (`_src/build.py`). The 3 Dec pen intro was removed at the same time.
 
 **14 Dec 2026: pen intro back, shorter, homepage only** (Jack). The pen writes JMBURDETT in about 1.5s, the
 cover lifts in 0.7s and the word flies into the bar while the wall starts turning. Once per visit
