@@ -9,6 +9,9 @@
   if (!wall) return;
   var tiles = Array.prototype.slice.call(wall.querySelectorAll('.tile'));
   var root = document.documentElement, hero = wall.closest('.hero--wall'), pin = wall.parentNode;
+  // tiles are laid out UP times their size and scaled back down in their transform, so the browser draws them
+  // with detail to spare: drawn at their own size, the ring's pop enlarged a blurry copy (29 Dec, Jack)
+  var UP = 2;
   var COLS = 5, ROWS = 5, N = tiles.length, RAD = Math.PI / 180;
   var T = 2650, GATHER = 330, PEEL = 1150;       // the scroll is a playhead from 0 to T; the first tile leaves at GATHER
   var DONE = .9;                                 // the wall is finished at 90% of the hold, then rests a moment
@@ -70,8 +73,8 @@
     var cs = getComputedStyle(wall), po = cs.perspectiveOrigin.split(' ');
     var eye = [parseFloat(po[0]) - bw / 2, parseFloat(po[1]) - bh / 2, parseFloat(cs.perspective) || 1500];
     return tiles.map(function (el, i) {
-      el.style.width = w + 'px'; el.style.height = h + 'px';
-      el.style.marginLeft = -w / 2 + 'px'; el.style.marginTop = -h / 2 + 'px';
+      el.style.width = w * UP + 'px'; el.style.height = h * UP + 'px';
+      el.style.marginLeft = -w * UP / 2 + 'px'; el.style.marginTop = -h * UP / 2 + 'px';
       var r = Math.floor(i / COLS), c = i % COLS;
       var flat = [(c - (COLS - 1) / 2) * (w + gap), (r - (ROWS - 1) / 2) * (h + gap), 0];
       var end = rot(tilt, flat); end[1] += lift + wallY; end[0] += wallX;
@@ -90,7 +93,7 @@
         // the tile's face points along its own z: towards the eye shows the picture, away shows the back
         last = [pos, q, ringS * (1 - p) + p, w, h]; ring = !p;
         back = 2*(x*z+y*qw) * (eye[0]-pos[0]) + 2*(y*z-x*qw) * (eye[1]-pos[1]) + (1-2*(x*x+y*y)) * (eye[2]-pos[2]) < 0;
-        return matrix(pos, q, ringS * (1 - p) + p);
+        return matrix(pos, q, (ringS * (1 - p) + p) / UP);
       }
       var back = false, last = null, ring = true, o = { el: el, eye: eye, at: function (ms) { var m = at(ms); o.back = back; o.last = last; o.ring = ring; return m; }, back: false, shown: null, ring: true, inRing: null };
       return o;
@@ -148,7 +151,7 @@
     // tile's own face points sideways, so pushing along it ran it into its neighbours)
     var front = -1e9; list.forEach(function (t) { if (t.last) front = Math.max(front, t.last[0][2] + t.last[3] * t.last[2] * .5); });
     var dz = Math.max(.25, d[2] / n), go = Math.max(110 * o.last[2], (front - pos[2] + o.last[3] * o.last[2] * .9) / dz + 80) / o.last[2];
-    o.el.style.setProperty('--pt', (l[0] * go).toFixed(1) + 'px, ' + (l[1] * go - o.last[4] * .3).toFixed(1) + 'px, ' + (l[2] * go).toFixed(1) + 'px');
+    go *= UP; o.el.style.setProperty('--pt', (l[0] * go).toFixed(1) + 'px, ' + (l[1] * go - o.last[4] * UP * .3).toFixed(1) + 'px, ' + (l[2] * go).toFixed(1) + 'px');
   }
   function find(el) { for (var i = 0; list && i < list.length; i++) if (list[i].el === el) return list[i]; return null; }
   wall.addEventListener('pointerover', function (e) {

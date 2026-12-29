@@ -54,7 +54,11 @@ from its case and turns most of the way round to face you (wall.js works out the
 pop, since the WebKit test build drew the turn wrongly). The ring turns at half speed and nearly stops under
 the mouse. Laid out as the wall, pictures only lift a touch. Tiles 00, 23 and 24 were swapped for clearer
 shots (Alexander's light "Cinematographer" page, Hair Club's team, Molly's prices). The photo wall `build.py`
-still makes `tiles/` but then stops at its old step that rewrote the homepage; copy the tiles over by hand. The 3 Dec pen intro was removed at the same time.
+still makes `tiles/` but then stops at its old step that rewrote the homepage; copy the tiles over by hand.
+Sharpness (29 Dec, Jack: "blurry"): the tiles come from 2x screenshots (`capture2x.py` in the photo wall
+folder, which finds each old shot's page and scroll by matching it), in three sizes (420 / 800 / 1120 wide).
+wall.js lays each tile out at twice its size and halves it in its transform (`UP`), because browsers draw a
+tile at its laid-out size and the pop enlarged that drawing. Keep `UP` if you touch the tile sizes. The 3 Dec pen intro was removed at the same time.
 
 **14 Dec 2026: pen intro back, shorter, homepage only** (Jack). The pen writes JMBURDETT in about 1.5s, the
 cover lifts in 0.7s and the word flies into the bar while the wall starts turning. Once per visit

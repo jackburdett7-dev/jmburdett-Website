@@ -133,8 +133,8 @@ WALL_SITES = [_AL, _PHX, _GBSC, _BARN, _JMD,
               _MM, _JMD, _HC, _GBSC, _BARN,
               _HC, _LF, _MM, _HC, _MM]
 TILES = "\n".join(
-    f'      <a class="tile" href="{WALL_SITES[i]}" target="_blank" rel="noopener" tabindex="-1" style="--back:url(/assets/wall/{i:02d}-s.webp)"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 600w" '
-    f'sizes="(max-width: 860px) 37vw, 20vw" width="600" height="450" alt="" decoding="async"></a>' for i in range(25))
+    f'      <a class="tile" href="{WALL_SITES[i]}" target="_blank" rel="noopener" tabindex="-1" style="--back:url(/assets/wall/{i:02d}-s.webp)"><img src="/assets/wall/{i:02d}.webp" srcset="/assets/wall/{i:02d}-s.webp 420w, /assets/wall/{i:02d}.webp 800w, /assets/wall/{i:02d}-l.webp 1120w" '
+    f'sizes="(max-width: 860px) 50vw, 40vw" width="800" height="600" alt="" decoding="async"></a>' for i in range(25))
 
 # Opening intro, home only: once a visit, never with reduced motion or when coming from another page
 # of this site. If intro.js hasn't started within 4s the cover goes by itself.
