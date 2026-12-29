@@ -133,3 +133,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+
+/* 29 Dec: Safari ignores backface-visibility on the card back and drew it, mirrored, over every picture.
+   wall.js now says which way each tile faces (.is-back), so only one face is ever drawn. */
+.tile::after { visibility: hidden; }
+.tile.is-back::after { visibility: visible; }
+.tile.is-back img { visibility: hidden; }

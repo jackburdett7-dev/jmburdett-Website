@@ -64,6 +64,10 @@
     var turn = []; order.forEach(function (i, k) { turn[i] = k; });
     var lag = (T - GATHER - PEEL) / (N - 1);
     var lift = phone && !centre ? h * .08 : 0;
+    // where the eye is, in the wall's own space: which way a tile faces is worked out here, not left to
+    // backface-visibility, because Safari draws the card back over the picture (29 Dec)
+    var cs = getComputedStyle(wall), po = cs.perspectiveOrigin.split(' ');
+    var eye = [parseFloat(po[0]) - bw / 2, parseFloat(po[1]) - bh / 2, parseFloat(cs.perspective) || 1500];
     return tiles.map(function (el, i) {
       el.style.width = w + 'px'; el.style.height = h + 'px';
       el.style.marginLeft = -w / 2 + 'px'; el.style.marginTop = -h / 2 + 'px';
@@ -80,14 +84,21 @@
           var half = mul(lean, axis(0, 1, 0, angle(leave + PEEL / 2)));
           way = half[0]*tilt[0] + half[1]*tilt[1] + half[2]*tilt[2] + half[3]*tilt[3] < 0 ? -1 : 1;
         }
-        return matrix([pr[0] + (end[0]-pr[0])*p, pr[1] + (end[1]-pr[1])*p - up * h * .25, pr[2] + (end[2]-pr[2])*p + up * w * .5],
-                      slerp(qr, tilt, p, way), ringS * (1 - p) + p);
+        var pos = [pr[0] + (end[0]-pr[0])*p, pr[1] + (end[1]-pr[1])*p - up * h * .25, pr[2] + (end[2]-pr[2])*p + up * w * .5];
+        var q = slerp(qr, tilt, p, way), x = q[0], y = q[1], z = q[2], qw = q[3];
+        // the tile's face points along its own z: towards the eye shows the picture, away shows the back
+        back = 2*(x*z+y*qw) * (eye[0]-pos[0]) + 2*(y*z-x*qw) * (eye[1]-pos[1]) + (1-2*(x*x+y*y)) * (eye[2]-pos[2]) < 0;
+        return matrix(pos, q, ringS * (1 - p) + p);
       }
-      return { el: el, at: at };
+      var back = false, o = { el: el, at: function (ms) { var m = at(ms); o.back = back; return m; }, back: false, shown: null };
+      return o;
     });
   }
   function draw() {
-    list.forEach(function (o) { o.el.style.transform = o.at(T * shown); });
+    list.forEach(function (o) {
+      o.el.style.transform = o.at(T * shown);
+      if (o.back !== o.shown) { o.shown = o.back; o.el.classList.toggle('is-back', o.back); }
+    });
     // centred: the wall under the words dims as it lays out, so the ring can turn at full brightness
     if (hero.classList.contains('hero--centre')) wall.style.setProperty('--dim', (1 - .87 * clamp((shown * T - GATHER) / (T * .35))).toFixed(3));
   }
