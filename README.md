@@ -58,7 +58,10 @@ still makes `tiles/` but then stops at its old step that rewrote the homepage; c
 Sharpness (29 Dec, Jack: "blurry"): the tiles come from 2x screenshots (`capture2x.py` in the photo wall
 folder, which finds each old shot's page and scroll by matching it), in three sizes (420 / 800 / 1120 wide).
 wall.js lays each tile out at twice its size and halves it in its transform (`UP`), because browsers draw a
-tile at its laid-out size and the pop enlarged that drawing. Keep `UP` if you touch the tile sizes. The 3 Dec pen intro was removed at the same time.
+tile at its laid-out size and the pop enlarged that drawing. Keep `UP` if you touch the tile sizes.
+The popped picture is a copy in its own layer (`.wall__pop`) over the ring, made on hover from the tile's own size
+and transform; the tile hides while it is up. Inside the ring all 25 tiles are one 3D scene, and Chrome drew
+side-on tiles at the front across the pop even though it was nearer. The copy is also the link. The 3 Dec pen intro was removed at the same time.
 
 **14 Dec 2026: pen intro back, shorter, homepage only** (Jack). The pen writes JMBURDETT in about 1.5s, the
 cover lifts in 0.7s and the word flies into the bar while the wall starts turning. Once per visit

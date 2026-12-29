@@ -104,6 +104,7 @@
       o.el.style.transform = o.at(T * shown);
       if (o.back !== o.shown) { o.shown = o.back; o.el.classList.toggle('is-back', o.back); }
       if (o.ring !== o.inRing) { o.inRing = o.ring; o.el.classList.toggle('in-ring', o.ring); }   // only the ring pops (29 Dec, Jack)
+      if (o.pop) { o.pop.style.transform = o.el.style.transform; if (!o.ring) down(o); }
     });
     // centred: the wall under the words dims as it lays out, so the ring can turn at full brightness
     if (hero.classList.contains('hero--centre')) wall.style.setProperty('--dim', (1 - .87 * clamp((shown * T - GATHER) / (T * .35))).toFixed(3));
@@ -138,27 +139,62 @@
   // Safari keeps the plain pop (straight up and out, CSS fallbacks): the WebKit test build drew the turned
   // picture in the wrong place, and real Safari is unchecked (29 Dec)
   var hot = null, TURN = .9, SAFARI = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-  function face(o) {
+  function face(o, el) {
     if (!o.last || SAFARI || !o.ring) return;
     var pos = o.last[0], q = o.last[1], e = o.eye;
     var d = [e[0] - pos[0], e[1] - pos[1], e[2] - pos[2]], n = Math.hypot(d[0], d[1], d[2]);
     var l = rot([-q[0], -q[1], -q[2], q[3]], [d[0] / n, d[1] / n, d[2] / n]);     // towards the eye, as the tile sees it
     var f = o.back ? -1 : 1, ax = [-f * l[1], f * l[0], 0], k = Math.hypot(ax[0], ax[1]);   // (0,0,f) x l
     var deg = k < 1e-4 ? 0 : Math.acos(Math.max(-1, Math.min(1, f * l[2]))) / RAD * TURN;
-    o.el.style.setProperty('--pa', k < 1e-4 ? '0, 1, 0' : (ax[0] / k).toFixed(4) + ', ' + (ax[1] / k).toFixed(4) + ', 0');
-    o.el.style.setProperty('--pd', deg.toFixed(2) + 'deg');
+    el.style.setProperty('--pa', k < 1e-4 ? '0, 1, 0' : (ax[0] / k).toFixed(4) + ', ' + (ax[1] / k).toFixed(4) + ', 0');
+    el.style.setProperty('--pd', deg.toFixed(2) + 'deg');
     // and it comes out straight towards you, far enough to clear every tile in front of it (in the ring the
     // tile's own face points sideways, so pushing along it ran it into its neighbours)
     var front = -1e9; list.forEach(function (t) { if (t.last) front = Math.max(front, t.last[0][2] + t.last[3] * t.last[2] * .5); });
     var dz = Math.max(.25, d[2] / n), go = Math.max(110 * o.last[2], (front - pos[2] + o.last[3] * o.last[2] * .9) / dz + 80) / o.last[2];
-    go *= UP; o.el.style.setProperty('--pt', (l[0] * go).toFixed(1) + 'px, ' + (l[1] * go - o.last[4] * UP * .3).toFixed(1) + 'px, ' + (l[2] * go).toFixed(1) + 'px');
+    go *= UP; el.style.setProperty('--pt', (l[0] * go).toFixed(1) + 'px, ' + (l[1] * go - o.last[4] * UP * .3).toFixed(1) + 'px, ' + (l[2] * go).toFixed(1) + 'px');
   }
   function find(el) { for (var i = 0; list && i < list.length; i++) if (list[i].el === el) return list[i]; return null; }
+  // The popped picture is a copy, lifted into its own layer over the ring (.wall__pop): inside the ring all 25
+  // tiles are one 3D scene, and Chrome drew side-on tiles at the front over the pop even though it was nearer
+  // (29 Dec, Jack: "the pink tile still clips the pop"). The copy starts exactly on its tile, which hides, and
+  // is the link too, so a click on the popped picture opens the site.
+  var layer = document.createElement('div'); layer.className = 'wall__pop'; wall.appendChild(layer);
+  function up(o) {
+    if (hot === o) return;
+    if (hot) down(hot);
+    hot = o;
+    if (!o.ring) return;                                   // laid out as the wall: CSS lifts the picture a touch
+    if (o.pop) { clearTimeout(o.popGone); } else {
+      var a = document.createElement('a'), im = document.createElement('img'), src = o.el.querySelector('img');
+      a.className = 'pop'; a.href = o.el.href; a.target = '_blank'; a.rel = 'noopener'; a.tabIndex = -1;
+      ['width', 'height', 'marginLeft', 'marginTop', 'transform'].forEach(function (k) { a.style[k] = o.el.style[k]; });
+      im.src = src.currentSrc || src.src; im.alt = ''; im.decoding = 'sync'; a.appendChild(im);
+      layer.appendChild(a); o.pop = a;
+    }
+    o.pop.classList.toggle('is-back', o.back); face(o, o.pop);
+    o.el.classList.add('is-popped');
+    void o.pop.offsetWidth; o.pop.classList.add('is-up');
+  }
+  function down(o) {
+    if (hot === o) hot = null;
+    if (!o.pop) return;
+    o.pop.classList.remove('is-up');
+    clearTimeout(o.popGone);
+    o.popGone = setTimeout(function () { if (o.pop && !o.pop.classList.contains('is-up')) { o.pop.remove(); o.pop = null; o.el.classList.remove('is-popped'); } }, 420);
+  }
   wall.addEventListener('pointerover', function (e) {
-    var t = e.pointerType === 'mouse' && e.target.closest('.tile'); over = !!t;
-    hot = t ? find(t) : null; if (hot) face(hot);
+    if (e.pointerType !== 'mouse') return;
+    var p = e.target.closest('.pop'), t = e.target.closest('.tile');
+    if (p) { over = true; return; }                        // on the popped copy: keep it up
+    over = !!t; if (t) up(find(t)); else if (hot) down(hot);
   });
-  wall.addEventListener('pointerleave', function () { over = false; hot = null; });
+  wall.addEventListener('pointerout', function (e) {
+    if (!hot) return;
+    var to = e.relatedTarget;
+    if (to && ((hot.pop && hot.pop.contains(to)) || hot.el.contains(to))) return;   // between the tile and its copy
+    if (!to || !to.closest || !to.closest('.tile, .pop')) { over = false; down(hot); }
+  });
   // the ring holds still under the opening intro and starts turning as the cover lifts
   new MutationObserver(wake).observe(root, { attributes: true, attributeFilter: ['class'] });
   // phones change height as the address bar hides: only a real width change counts

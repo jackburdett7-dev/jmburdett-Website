@@ -131,15 +131,27 @@
    enlarged a blurry copy */
 .tile img, .tile::after { transition: transform 260ms cubic-bezier(.22,1,.36,1), box-shadow 260ms cubic-bezier(.22,1,.36,1); }
 @media (hover: hover) and (pointer: fine) {
-  .hero--wall .tile.in-ring:hover img, .hero--wall .tile.in-ring.is-back:hover::after {
-    transition-duration: 560ms; transition-timing-function: cubic-bezier(.34,1.56,.64,1);
-    box-shadow: 0 0 0 2px rgba(18,24,26,.08), 0 100px 180px -56px rgba(16,40,44,.62);
-  }
-  .hero--wall .tile.in-ring:hover img { transform: translate3d(var(--pt, 0px, -36%, 260px)) rotate3d(var(--pa, 0, 1, 0), var(--pd, 0deg)) scale(1.24); }
-  .hero--wall .tile.in-ring.is-back:hover::after { transform: translate3d(var(--pt, 0px, -36%, -260px)) rotate3d(var(--pa, 0, 1, 0), var(--pd, 0deg)) rotateY(180deg) scale(1.24); }
   .hero--wall .tile:not(.in-ring):hover img { transform: translate3d(0, -3%, 28px); box-shadow: 0 0 0 2px rgba(18,24,26,.08), 0 52px 88px -44px rgba(16,40,44,.5); }
 }
-@media (prefers-reduced-motion: reduce) { .tile img, .tile::after { transition: none; } }
+/* the popped copy (29 Dec): its own layer over the ring, so no tile is ever drawn across it. It starts exactly
+   on its tile (same size and transform, set by wall.js), and its tile hides while it is up */
+.wall__space { z-index: 1; }
+.wall__pop { position: absolute; z-index: 2; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; pointer-events: none; }
+.pop { position: absolute; left: 0; top: 0; transform-style: preserve-3d; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pop img {
+  display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 5%/6.67%;
+  box-shadow: 0 0 0 2px rgba(18,24,26,.07), 0 36px 68px -40px rgba(16,40,44,.45);
+  transition: transform 300ms cubic-bezier(.22,1,.36,1), box-shadow 300ms cubic-bezier(.22,1,.36,1);
+}
+.pop.is-back img { transform: rotateY(180deg); }          /* a tile turned away: the copy shows the picture the right way round */
+.pop.is-up img {
+  transition-duration: 560ms; transition-timing-function: cubic-bezier(.34,1.56,.64,1);
+  transform: translate3d(var(--pt, 0px, -36%, 260px)) rotate3d(var(--pa, 0, 1, 0), var(--pd, 0deg)) scale(1.24);
+  box-shadow: 0 0 0 2px rgba(18,24,26,.08), 0 100px 180px -56px rgba(16,40,44,.62);
+}
+.pop.is-up.is-back img { transform: translate3d(var(--pt, 0px, -36%, -260px)) rotate3d(var(--pa, 0, 1, 0), var(--pd, 0deg)) rotateY(180deg) scale(1.24); }
+.tile.is-popped img, .tile.is-popped::after { visibility: hidden !important; }
+@media (prefers-reduced-motion: reduce) { .tile img, .tile::after, .pop img { transition: none; } }
 
 /* 29 Dec: Safari ignores backface-visibility on the card back and drew it, mirrored, over every picture.
    wall.js now says which way each tile faces (.is-back), so only one face is ever drawn. */
