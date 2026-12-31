@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<!--
+  Booking page · JMBurdett (31 Dec 2026)
+  Where the Meta instant form's "Book your call" button lands. Same Cal.com event as before
+  (jackburdett/introcall), embedded inline so it sits on jmburdett.com. Kept short on purpose:
+  on a phone the calendar starts within one scroll, so the page adds no friction over cal.com.
+  Not in the sitemap and noindex: it only makes sense to someone who has just filled in the form.
+-->
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Book your demo call · JMBurdett</title>
+<meta name="description" content="Pick a time for your free website demo call with Jack Burdett." />
+<meta name="robots" content="noindex,follow" />
+<meta name="theme-color" content="#F2F1EE" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://app.cal.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Outfit:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#F2F1EE;--panel:#FDFDFB;--ink:#12181A;--muted:#5A6366;--faint:#646D70;--accent:#0B6E77;--line:rgba(18,24,26,0.10)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Outfit",-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line);background:var(--panel)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+  .brand{font-family:"Sora";font-weight:700;font-size:1rem;letter-spacing:-0.02em;text-decoration:none;color:var(--ink)}
+  .nav a.home{font-size:.9rem;color:var(--muted);text-decoration:none}
+
+  .top{display:flex;gap:18px;align-items:center;padding:30px 0 18px}
+  .top img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+  h1{font-family:"Sora";font-size:clamp(1.55rem,4.4vw,2.2rem);font-weight:600;letter-spacing:-0.025em;line-height:1.12}
+  .top p{color:var(--muted);margin-top:4px;font-size:1rem}
+
+  ol.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 20px;counter-reset:s}
+  ol.steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.95rem;color:var(--muted);counter-increment:s}
+  ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font:600 .78rem "Sora";margin-right:8px;vertical-align:1px}
+  ol.steps b{color:var(--ink);font-weight:500}
+
+  #cal{width:100%;min-height:560px;border-radius:18px;overflow:hidden}
+  #cal iframe{width:100%!important}
+  .fallback{font-size:.9rem;color:var(--faint);margin:12px 0 0;text-align:center}
+  .fallback a{color:var(--accent)}
+
+  .proof{display:flex;gap:16px;align-items:center;margin:30px 0 10px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+  .proof img{width:120px;height:80px;object-fit:cover;object-position:top;border-radius:8px;flex:0 0 auto}
+  .proof q{display:block;color:var(--ink);font-size:1.02rem;quotes:"“" "”"}
+  .proof span{display:block;color:var(--faint);font-size:.88rem;margin-top:4px}
+  footer{padding:26px 0 40px;font-size:.85rem;color:var(--faint);text-align:center}
+  footer a{color:var(--faint)}
+
+  @media (max-width:640px){
+    /* phone: keep the calendar within the first screen, so the page adds no friction */
+    .wrap{padding:0 16px}
+    .top{padding:16px 0 10px;gap:12px}
+    .top img{width:44px;height:44px}
+    h1{font-size:1.35rem}
+    .top p{font-size:.92rem;margin-top:2px}
+    ol.steps{grid-template-columns:1fr;gap:0;margin-bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+    ol.steps li{background:none;border:0;border-radius:0;padding:6px 0;font-size:.88rem;line-height:1.4}
+    ol.steps li + li{border-top:1px solid var(--line)}
+    ol.steps li::before{width:19px;height:19px;font-size:.7rem;margin-right:7px}
+    .proof img{display:none}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">JMBURDETT</a><a class="home" href="/">jmburdett.com</a></div></header>
+
+<main class="wrap">
+  <div class="top">
+    <img src="/assets/jack.jpg" alt="Jack Burdett" width="64" height="64" />
+    <div>
+      <h1>Pick a time for your demo call</h1>
+      <p>Thanks for your details. I'm Jack, and I build every site myself.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><b>I build your demo</b> from your photos and services, before we talk.</li>
+    <li><b>We have a short call</b> and I show you it on screen.</li>
+    <li><b>You decide.</b> Love it, we go ahead. If not, you owe nothing.</li>
+  </ol>
+
+  <div id="cal"></div>
+  <p class="fallback">Calendar not loading? <a href="https://cal.com/jackburdett/introcall">Book on Cal.com instead</a>.</p>
+
+  <div class="proof">
+    <img src="/assets/v2/hairclub-800.webp" alt="The Hair Club website" width="120" height="80" />
+    <div><q>Jack made the whole process feel stress-free and seamless.</q><span>Jem, The Hair Club. 142 people found her new site on Google in its first 5 weeks.</span></div>
+  </div>
+</main>
+
+<footer>JMBurdett · Jack Burdett · <a href="/privacy.html">Privacy</a></footer>
+
+<script>
+(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "introcall", { origin: "https://cal.com" });
+Cal.ns.introcall("inline", { elementOrSelector: "#cal", calLink: "jackburdett/introcall", config: { layout: "month_view" } });
+Cal.ns.introcall("ui", { theme: "light", cssVarsPerTheme: { light: { "cal-brand": "#0B6E77" } }, hideEventTypeDetails: window.innerWidth < 640, layout: "month_view" });
+// Vercel Web Analytics (no cookies): count page visits, and bookings made from this page,
+// so leads who reached the page but didn't book can be followed up by hand.
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+var booked = false;
+function done() { if (booked) return; booked = true; va("event", { name: "Booked call", data: { page: "/book" } }); }
+Cal.ns.introcall("on", { action: "bookingSuccessfulV2", callback: done });
+Cal.ns.introcall("on", { action: "bookingSuccessful", callback: done });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
